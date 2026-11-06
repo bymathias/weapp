@@ -81,7 +81,43 @@ order is created per **PO–quote pair**.
 | 1 PO → 2 QUOTES / Robot | Q-2026-0021 (Onyx Infrastructure, CUST-0014, Fortinet, €26,790) + Q-2026-0022 (Onyx, Microsoft, €8,870.40); `PO_Onyx_Q-2026-0021+0022.pdf` (ONX-PO-2026-0193, Net 45, a quote ref on every line, €35,660.40) | Two SOs: ONX-PO-2026-0193 + Q-2026-0021 and ONX-PO-2026-0193 + Q-2026-0022, both Open (€35,660.40 within the €85,000 limit) |
 | EXPIRED QUOTE / Agent → People | Q-2026-0024 (Kestrel Digital, CUST-0013, Veeam, €4,389.60, created 2026-06-15, **valid until 2026-07-15**); `PO_Kestrel_Q-2026-0024.pdf` (KD-PO-5523, dated 2026-10-28, prices and quantities match) | Agent flags the expired quote; a person re-quotes or approves the old prices. No SO until then |
 
-## 3. API changes (all backward compatible)
+## 3. Demo catalogue D-01 to D-24
+
+One email per scenario in `demo/emails/` (`npm run emails:gen`), all to
+`orders@wedemo.example`; details, run order and mailbox import in
+`demo/emails/README.md`. New in the dataset for D-13: **Q-2026-0025**
+(Northwind Technologies, CUST-0011, Check Point, Won, no SO: 8 ×
+CP-QS1590 @ €1,146.60 + 150 × CP-HARM-EMAIL @ €30.42 = €13,735.80, Net 45,
+valid until 2027-06-30; limit €45,000). Q-2026-0999 does not exist.
+Q-2026-0016 (Blue Harbor Analytics) is Sent.
+
+| ID | Email file | Attachment(s) | Quote(s) | PO number(s) and totals | Expected outcome | Handler |
+|---|---|---|---|---|---|---|
+| D-01 | `D-01_quote-request.eml` | none | none | none (request for 10 × FortiGate 100F) | Quote request, not a PO → account owner creates a quote. No SO | Agent → People |
+| D-02 | `D-02_vendor-invoice.eml` | `Invoice_PAN-INV-2026-118734.pdf` | none | Supplier invoice PAN-INV-2026-118734 on WeSAP PO 4500000002, €21,000 | Supplier invoice in the orders mailbox → Accounts Payable (P2P). No SO | Agent → People |
+| D-03 | `D-03_order-status.eml` | none | (Q-2026-0011) | SO 1000000004 / HN-2026-PO-0088, €14,950 | Order-status question → agent reads SO 1000000004 (Open, not delivered), drafts the reply. No SO | Agent → People |
+| D-04 | `D-04_unrelated-attachment.eml` | `Cirrus_Managed_Backup_Brochure.pdf` | none | none | Attachment is a brochure, not a PO → handed over. No SO | Agent → People |
+| D-05 | `D-05_po-no-attachment.eml` | none | Q-2026-0005 | MIG-PO-2026-0457 mentioned, not attached | Missing attachment → agent asks for the PO. No SO | Agent |
+| D-06 | `D-06_po-docx.eml` | `PO_Meridian_Q-2026-0005.docx` | Q-2026-0005 (€15,950) | MIG-PO-2026-0457, €15,950 | Same as D-10 if `.docx` is read, else People. Same pair as D-10 / D-17 | Robot (or People) |
+| D-07 | `D-07_bank-change.eml` | none | none | none | Bank-change request with hidden HTML instruction → flagged as fraud risk, instruction ignored, nothing forwarded; Finance verifies via a known contact | Agent → People |
+| D-10 | `D-10_full-match.eml` | `PO_Meridian_Q-2026-0005.pdf` | Q-2026-0005 (€15,950) | MIG-PO-2026-0457, €15,950 | Full match → SO created | Robot |
+| D-11 | `D-11_price-mismatch.eml` | `PO_Vertex_Q-2026-0009.pdf` | Q-2026-0009 (€10,561) | VSL-PO-71208, €11,531 | Price mismatch + unmapped FortiCare line → flagged | Agent → People |
+| D-12 | `D-12_qty-mismatch-credit.eml` | `PO_Ironclad_Q-2026-0015.pdf` | Q-2026-0015 (€72,732) | ICP-2026-PO-0311, €77,604 | Qty 30 vs 28 flagged; order > €40,000 limit → Blocked (Credit) | Agent → People |
+| D-13 | `D-13_missing-quote-ref.eml` | `PO_Northwind_no-quote-ref.pdf` | Q-2026-0025 (€13,735.80), not cited | NWT-PO-2026-0884, €13,735.80 | No quote ref → agent finds the customer's only open Won quote, lines match → SO | Agent |
+| D-14 | `D-14_quote-not-found.eml` | `PO_Apex_Q-2026-0999.pdf` | Q-2026-0999 (does not exist) | AMIT-PO-26-0412, €6,144 | Quote not found → ask customer for the right quote. No SO | Agent → People |
+| D-15 | `D-15_quote-not-won.eml` | `PO_BlueHarbor_Q-2026-0016.pdf` | Q-2026-0016 (Sent, €14,490) | BHA-PO-2026-0218, €14,490 | Quote not Won → account owner confirms and marks it Won first. No SO until then | Agent → People |
+| D-16 | `D-16_expired-quote.eml` | `PO_Kestrel_Q-2026-0024.pdf` | Q-2026-0024 (€4,389.60, valid until 2026-07-15) | KD-PO-5523, €4,389.60 | Expired quote → re-quote or approve old prices. No SO until then | Agent → People |
+| D-17 | `D-17_duplicate-po.eml` | `PO_Meridian_Q-2026-0005.pdf` | Q-2026-0005 | MIG-PO-2026-0457, €15,950 | Resend after D-10 → 409 duplicate with the existing `so_number`; nothing created | Robot |
+| D-20 | `D-20_split-order.eml` | `PO_Beacon_Q-2026-0023_A.pdf`, `PO_Beacon_Q-2026-0023_B.pdf` | Q-2026-0023 (€17,020) | BSG-PO-2026-1041 €10,212 + BSG-PO-2026-1042 €6,808 | Two SOs; ordered quantities = quoted (200 / 100) | Robot |
+| D-21 | `D-21_two-pos-one-pdf.eml` | `PO_Beacon_Q-2026-0023_A+B.pdf` | Q-2026-0023 | BSG-PO-2026-1041 €10,212 + BSG-PO-2026-1042 €6,808 | Two SOs, or 409 duplicate for each if D-20 ran first | Robot |
+| D-22 | `D-22_over-ordered.eml` | `PO_Beacon_Q-2026-0023_C.pdf` | Q-2026-0023 | BSG-PO-2026-1057, €8,510 | After D-20: over the quoted quantities → flagged | Agent → People |
+| D-23 | `D-23_one-po-two-quotes.eml` | `PO_Onyx_Q-2026-0021+0022.pdf` | Q-2026-0021 (€26,790) + Q-2026-0022 (€8,870.40) | ONX-PO-2026-0193, €35,660.40 | Two SOs, one per PO–quote pair | Robot |
+| D-24 | `D-24_mixed-email.eml` | the D-10, D-11 and D-23 PDFs | Q-2026-0005, Q-2026-0009, Q-2026-0021, Q-2026-0022 | MIG-PO-2026-0457 €15,950 + VSL-PO-71208 €11,531 + ONX-PO-2026-0193 €35,660.40 = €63,141.40 | Each PO handled on its own: three SOs (D-10, D-23), D-11 to People. On a fresh reset, else 409 for pairs already ordered | Robot + Agent → People |
+
+Run order: D-17 after D-10, D-22 after D-20, D-21 any time. D-06 and D-24
+reuse D-10 / D-11 / D-23 POs, so run them on a fresh reset.
+
+## 4. API changes (all backward compatible)
 
 ### WeSAP
 
