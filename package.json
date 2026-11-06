@@ -12,7 +12,8 @@
     "seed:gen": "npm run seed:gen --workspaces",
     "reset": "npm run reset --workspaces",
     "deploy": "npm run deploy --workspaces",
-    "po:gen": "node demo/gen-customer-pos.mjs"
+    "po:gen": "node demo/gen-customer-pos.mjs",
+    "emails:gen": "node demo/gen-emails.mjs"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
