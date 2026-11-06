@@ -9,7 +9,8 @@
 //   po_number, date, customer (ref_id), buyer, email, address[], payment_terms,
 //   note (expected outcome, not rendered), lines[] { desc, qty, unit_price }
 //   quote_ref         the quote the PO is issued against, or
-//   quote_refs[]      several quotes (1 PO covering several quotes)
+//   quote_refs[]      several quotes (1 PO covering several quotes);
+//                     neither = a PO that cites no quote at all
 //   lines[].sku       optional: supplier SKU -> "Supplier SKU" column
 //   lines[].quote_ref optional: quote of that line -> "Quote Ref" column
 // .demo_inputs.customer_po_bundles[] — several POs in one PDF:
@@ -56,7 +57,7 @@ function money(n) {
 }
 
 function quoteRefsOf(po) {
-  return po.quote_refs ?? [po.quote_ref];
+  return po.quote_refs ?? (po.quote_ref ? [po.quote_ref] : []);
 }
 
 function wrap(text, font, size, maxWidth) {
@@ -120,7 +121,7 @@ function drawPo({ pdf, font, bold }, po) {
   const meta = [
     ["PO Number", po.po_number],
     ["PO Date", po.date],
-    [quoteLabel, refs.join(", ")],
+    ...(refs.length ? [[quoteLabel, refs.join(", ")]] : []),
     ["Payment Terms", po.payment_terms],
     ["Currency", "EUR"],
     ["Buyer", po.buyer],
@@ -197,7 +198,9 @@ function drawPo({ pdf, font, bold }, po) {
   // Terms + signature
   const refsText = refs.length > 1 ? `quotations ${refs.slice(0, -1).join(", ")} and ${refs.at(-1)}` : `quotation ${refs[0]}`;
   const terms = [
-    `This Purchase Order is issued against your ${refsText} and is subject to ${refs.length > 1 ? "their" : "its"} terms.`,
+    refs.length
+      ? `This Purchase Order is issued against your ${refsText} and is subject to ${refs.length > 1 ? "their" : "its"} terms.`
+      : "This Purchase Order is issued at the prices agreed with your account manager.",
     `Please quote PO number ${po.po_number} on all delivery notes and invoices.`,
     "Invoices without a valid PO number will be returned unpaid.",
   ];
@@ -223,7 +226,7 @@ for (const po of pos) {
   const doc = await newDocument(`Purchase Order ${po.po_number}`, customer.name, po.date);
   const total = drawPo(doc, po);
   writeFileSync(join(outDir, po.file), await doc.pdf.save());
-  console.log(`${po.file}  ${po.po_number}  ${quoteRefsOf(po).join("+")}  ${money(total)}`);
+  console.log(`${po.file}  ${po.po_number}  ${quoteRefsOf(po).join("+") || "(no quote ref)"}  ${money(total)}`);
 }
 
 for (const bundle of data.demo_inputs.customer_po_bundles ?? []) {

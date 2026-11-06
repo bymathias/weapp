@@ -64,7 +64,8 @@ INSERT INTO quotes (id, ref, customer_id, vendor, status, margin_pct, subtotal, 
   (21, 'Q-2026-0021', 14, 'Fortinet', 'Won', 14, 23500, 26790, 'EUR', '2027-06-30', 'Net 45', '2026-10-19 09:00:00'),
   (22, 'Q-2026-0022', 14, 'Microsoft', 'Won', 12, 7920, 8870.4, 'EUR', '2027-06-30', 'Net 45', '2026-10-20 09:00:00'),
   (23, 'Q-2026-0023', 15, 'CrowdStrike', 'Won', 15, 14800, 17020, 'EUR', '2027-06-30', 'Net 30', '2026-10-22 09:00:00'),
-  (24, 'Q-2026-0024', 13, 'Veeam', 'Won', 18, 3720, 4389.6, 'EUR', '2026-07-15', 'Net 30', '2026-06-15 09:00:00');
+  (24, 'Q-2026-0024', 13, 'Veeam', 'Won', 18, 3720, 4389.6, 'EUR', '2026-07-15', 'Net 30', '2026-06-15 09:00:00'),
+  (25, 'Q-2026-0025', 11, 'Check Point', 'Won', 17, 11740, 13735.8, 'EUR', '2027-06-30', 'Net 45', '2026-10-23 09:00:00');
 
 -- Quote line items (demo-seed-data.json .wecpq.quote_items) — sku is required
 INSERT INTO quote_items (id, quote_id, sku, description, quantity, unit_price, line_total) VALUES
@@ -106,4 +107,6 @@ INSERT INTO quote_items (id, quote_id, sku, description, quantity, unit_price, l
   (36, 23, 'CS-FAL-PREV', 'CrowdStrike Falcon Prevent (per endpoint)', 200, 45, 9000),
   (37, 23, 'CS-FAL-ITP', 'CrowdStrike Falcon Identity Threat Protection (per user)', 100, 58, 5800),
   (38, 24, 'VBO-M365', 'Veeam Backup for Microsoft 365 (per user)', 250, 4, 1000),
-  (39, 24, 'VONE-SKT', 'Veeam ONE Monitoring & Analytics (per socket)', 8, 340, 2720);
+  (39, 24, 'VONE-SKT', 'Veeam ONE Monitoring & Analytics (per socket)', 8, 340, 2720),
+  (40, 25, 'CP-QS1590', 'Check Point Quantum Spark 1590 Appliance', 8, 980, 7840),
+  (41, 25, 'CP-HARM-EMAIL', 'Check Point Harmony Email & Collaboration (per seat)', 150, 26, 3900);
