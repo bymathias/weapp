@@ -11,6 +11,8 @@ import {
   createQuote,
   updateQuote,
   createCustomer,
+  listProducts,
+  getProductBySku,
 } from "../db/queries";
 import { generateQuotePdf } from "../pdf";
 import {
@@ -23,6 +25,9 @@ import {
   QuoteWithItemsSchema,
   QuoteInputSchema,
   ErrorSchema,
+  ProductSchema,
+  ProductListQuerySchema,
+  ProductSkuParamSchema,
 } from "./schemas";
 
 export const apiRouter = new OpenAPIHono<Env>().basePath("/api");
@@ -245,5 +250,48 @@ apiRouter.openapi(
         "Content-Disposition": `${c.req.valid("query").download === "1" ? "attachment" : "inline"}; filename="${quote.ref}.pdf"`,
       },
     });
+  }
+);
+
+// GET /api/products
+apiRouter.openapi(
+  createRoute({
+    method: "get",
+    path: "/products",
+    tags: ["Products"],
+    summary: "List catalog products",
+    description: "The active sales price book. Quote lines snapshot sku/description, so a quote may also carry custom lines that are not in the catalog.",
+    security: [{ Bearer: [] }],
+    request: { query: ProductListQuerySchema },
+    responses: {
+      200: { description: "List of products", content: { "application/json": { schema: z.array(ProductSchema) } } },
+      401: { description: "Unauthorized", content: { "application/json": { schema: ErrorSchema } } },
+    },
+  }),
+  async (c) => {
+    const { vendor, q } = c.req.valid("query");
+    return c.json(await listProducts(c.env.DB, { vendor, q }), 200);
+  }
+);
+
+// GET /api/products/:sku
+apiRouter.openapi(
+  createRoute({
+    method: "get",
+    path: "/products/{sku}",
+    tags: ["Products"],
+    summary: "Get a catalog product by SKU",
+    security: [{ Bearer: [] }],
+    request: { params: ProductSkuParamSchema },
+    responses: {
+      200: { description: "Product", content: { "application/json": { schema: ProductSchema } } },
+      404: { description: "Not found", content: { "application/json": { schema: ErrorSchema } } },
+    },
+  }),
+  async (c) => {
+    const { sku } = c.req.valid("param");
+    const product = await getProductBySku(c.env.DB, sku);
+    if (!product) return c.json({ error: "not_found", message: "Product not found" }, 404);
+    return c.json(product, 200);
   }
 );

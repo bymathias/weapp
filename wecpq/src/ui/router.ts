@@ -12,6 +12,7 @@ import {
   createCustomer,
   getDashboardStats,
   listQuotes,
+  listProducts,
 } from "../db/queries";
 import {
   loginPage,
@@ -24,6 +25,7 @@ import {
   newQuotePage,
   editQuotePage,
   quoteDetailPage,
+  productsPage,
   notFoundPage,
 } from "./pages";
 import type { QuoteCurrency, QuoteStatus } from "../types";
@@ -128,15 +130,21 @@ uiRouter.get("/customers/:refId", async (c) => {
   return c.html(customerPage(customer, quotes));
 });
 
+uiRouter.get("/products", async (c) => {
+  const vendor = c.req.query("vendor") ?? "";
+  const q = c.req.query("q") ?? "";
+  return c.html(productsPage(await listProducts(c.env.DB, { vendor, q }), { vendor, q }));
+});
+
 uiRouter.get("/quotes/new", async (c) => {
   const refId = c.req.query("customer_id") ?? "";
   if (!refId) {
     const customers = await listCustomers(c.env.DB);
-    return c.html(newQuotePage(null, customers));
+    return c.html(newQuotePage(null, customers, await listProducts(c.env.DB)));
   }
   const customer = await getCustomerByRefId(c.env.DB, refId);
   if (!customer) return notFound(c, "Customer", refId);
-  return c.html(newQuotePage(customer, []));
+  return c.html(newQuotePage(customer, [], await listProducts(c.env.DB)));
 });
 
 uiRouter.post("/quotes/new", async (c) => {
@@ -148,7 +156,7 @@ uiRouter.post("/quotes/new", async (c) => {
   const { vendor, status, marginPct, items, terms } = parseQuoteForm(body);
 
   if (items.length === 0) {
-    return c.html(newQuotePage(customer, [], { error: "Add at least one line item with a SKU, description, and quantity." }), 400);
+    return c.html(newQuotePage(customer, [], await listProducts(c.env.DB), { error: "Add at least one line item with a SKU, description, and quantity." }), 400);
   }
 
   const quote = await createQuote(c.env.DB, customerId, { vendor, status, margin_pct: marginPct, items, ...terms });
@@ -171,7 +179,7 @@ uiRouter.get("/quotes/:ref/edit", async (c) => {
   if (quote.status === "Won") return c.redirect(`/quotes/${ref}`);
   const customer = await getCustomer(c.env.DB, quote.customer_id);
   if (!customer) return notFound(c, "Customer", String(quote.customer_id));
-  return c.html(editQuotePage(customer, quote));
+  return c.html(editQuotePage(customer, quote, await listProducts(c.env.DB)));
 });
 
 uiRouter.post("/quotes/:ref/edit", async (c) => {
@@ -187,7 +195,7 @@ uiRouter.post("/quotes/:ref/edit", async (c) => {
   const { vendor, status, marginPct, items, terms } = parseQuoteForm(body);
 
   if (items.length === 0) {
-    return c.html(editQuotePage(customer, existing, { error: "Add at least one line item with a SKU, description, and quantity." }), 400);
+    return c.html(editQuotePage(customer, existing, await listProducts(c.env.DB), { error: "Add at least one line item with a SKU, description, and quantity." }), 400);
   }
 
   try {

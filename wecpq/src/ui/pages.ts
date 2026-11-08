@@ -1,6 +1,6 @@
 import { html, raw } from "hono/html";
 import { layout, ICONS } from "./layout";
-import type { Customer, Quote, QuoteCurrency, QuoteStatus, QuoteWithItems } from "../types";
+import type { Customer, Product, Quote, QuoteCurrency, QuoteStatus, QuoteWithItems } from "../types";
 import type { DashboardStats, QuoteListResult } from "../db/queries";
 
 const CURRENCY_SYMBOLS: Record<QuoteCurrency, string> = { EUR: "€", USD: "$", GBP: "£" };
@@ -296,6 +296,49 @@ export function customersPage(customers: Customer[], search: string) {
   );
 }
 
+export function productsPage(products: Product[], filter: { vendor: string; q: string }) {
+  const vendorOptions = ["", ...VENDORS]
+    .map((v) => `<option value="${v}"${v === filter.vendor ? " selected" : ""}>${v || "All vendors"}</option>`)
+    .join("");
+  const rows = products
+    .map(
+      (p) => html`<tr id="product-row-${p.sku}" data-testid="product-row" data-sku="${p.sku}">
+        <td data-testid="product-sku">${p.sku}</td>
+        <td data-testid="product-description">${p.description}</td>
+        <td data-testid="product-vendor">${p.vendor}</td>
+        <td data-testid="product-category">${p.category}</td>
+        <td data-testid="product-list-cost">${money(p.list_cost, "EUR")}</td>
+      </tr>`
+    )
+    .join("");
+
+  return layout(
+    "Products",
+    html`<div class="page-header">
+        <h1>Products</h1>
+        <p class="muted">The sales price book the quote form picks lines from. List cost is the cost price; margin is applied per quote.</p>
+      </div>
+
+      <div class="list-toolbar">
+        <form id="product-filter-form" data-testid="product-filter-form" method="get" action="/products" class="search-form">
+          <select id="product-vendor-filter" name="vendor" data-testid="product-vendor-filter">${raw(vendorOptions)}</select>
+          <input type="text" id="product-search-input" name="q" data-testid="product-search-input" placeholder="Search by SKU or description" value="${filter.q}" autocomplete="off" />
+          <button type="submit" class="btn" id="product-search-submit" data-testid="product-search-submit">Search</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <table id="products-table" data-testid="products-table">
+          <thead>
+            <tr><th>SKU</th><th>Description</th><th>Vendor</th><th>Category</th><th>List Cost</th></tr>
+          </thead>
+          <tbody>${raw(rows || `<tr><td colspan="5" class="muted">No products match.</td></tr>`)}</tbody>
+        </table>
+      </div>`,
+    { loggedIn: true, active: "products" }
+  );
+}
+
 export function newCustomerPage(opts: { error?: string } = {}) {
   return layout(
     "New Customer",
@@ -402,6 +445,7 @@ interface QuoteFormPageOptions {
   initialValidUntil: string;
   initialPaymentTerms: string;
   initialItems: QuoteFormItem[];
+  products: Product[];
   includeCustomerIdField?: boolean;
   error?: string;
 }
@@ -497,12 +541,13 @@ function quoteFormPage(opts: QuoteFormPageOptions) {
           <table id="items-table" class="items-table" data-testid="items-table">
             <thead>
               <tr>
-                <th style="width:15%">SKU</th>
-                <th style="width:33%">Description</th>
-                <th style="width:10%">Qty</th>
-                <th style="width:14%">Unit Price</th>
-                <th style="width:17%">Line Total</th>
-                <th style="width:11%"></th>
+                <th style="width:24%">Product</th>
+                <th style="width:12%">SKU</th>
+                <th style="width:24%">Description</th>
+                <th style="width:8%">Qty</th>
+                <th style="width:11%">Unit Price</th>
+                <th style="width:12%">Line Total</th>
+                <th style="width:9%"></th>
               </tr>
             </thead>
             <tbody id="items-table-body">${raw(initialRows)}</tbody>
@@ -529,7 +574,7 @@ function quoteFormPage(opts: QuoteFormPageOptions) {
 
       <template id="row-template">${itemRowHtml()}</template>
 
-      <script>${raw(quoteFormScript())}</script>`,
+      <script>${raw(quoteFormScript(opts.products))}</script>`,
     { loggedIn: true, active: "customers" }
   );
 }
@@ -540,7 +585,10 @@ function itemRowHtml(item?: QuoteFormItem) {
   const quantity = item?.quantity ?? 1;
   const unitPrice = item?.unit_price ?? 0;
   const lineTotal = item ? item.quantity * item.unit_price : 0;
+  // The product picker is filled (and the row's product/custom mode decided)
+  // client-side by quoteFormScript, so vendor changes can re-scope it.
   return html`<tr class="item-row" data-testid="item-row">
+        <td><select class="item-product" data-testid="item-product" aria-label="Product" required><option value="">Select a product…</option></select></td>
         <td><input type="text" name="sku[]" class="item-sku" data-testid="item-sku" value="${sku}" required /></td>
         <td><input type="text" name="description[]" class="item-description" data-testid="item-description" value="${description}" required /></td>
         <td><input type="number" name="quantity[]" class="item-quantity" data-testid="item-quantity" min="1" step="1" value="${quantity}" required /></td>
@@ -550,7 +598,7 @@ function itemRowHtml(item?: QuoteFormItem) {
       </tr>`;
 }
 
-export function newQuotePage(customer: Customer | null, customers: Customer[], opts: { error?: string } = {}) {
+export function newQuotePage(customer: Customer | null, customers: Customer[], products: Product[], opts: { error?: string } = {}) {
   return quoteFormPage({
     pageTitle: "New Quote",
     heading: "New Quote",
@@ -566,12 +614,13 @@ export function newQuotePage(customer: Customer | null, customers: Customer[], o
     initialValidUntil: "",
     initialPaymentTerms: "Net 30",
     initialItems: [],
+    products,
     includeCustomerIdField: true,
     error: opts.error,
   });
 }
 
-export function editQuotePage(customer: Customer, quote: QuoteWithItems, opts: { error?: string } = {}) {
+export function editQuotePage(customer: Customer, quote: QuoteWithItems, products: Product[], opts: { error?: string } = {}) {
   return quoteFormPage({
     pageTitle: "Edit Quote",
     heading: `Edit ${quote.ref}`,
@@ -586,13 +635,21 @@ export function editQuotePage(customer: Customer, quote: QuoteWithItems, opts: {
     initialValidUntil: quote.valid_until ?? "",
     initialPaymentTerms: quote.payment_terms,
     initialItems: quote.items.map((i) => ({ sku: i.sku, description: i.description, quantity: i.quantity, unit_price: i.unit_price })),
+    products,
     error: opts.error,
   });
 }
 
-function quoteFormScript(): string {
+function quoteFormScript(products: Product[]): string {
+  const productsByVendor: Record<string, { sku: string; description: string; list_cost: number }[]> = {};
+  for (const p of products) (productsByVendor[p.vendor] ??= []).push({ sku: p.sku, description: p.description, list_cost: p.list_cost });
+  // < guards against a stray "</script" inside the JSON breaking out of the tag.
+  const data = JSON.stringify(productsByVendor).replace(/</g, "\\u003c");
   return `
     (function () {
+      var productsByVendor = ${data};
+      var CUSTOM = '__custom__';
+      var vendorEl = document.getElementById('vendor');
       var tbody = document.getElementById('items-table-body');
       var template = document.getElementById('row-template');
       var subtotalEl = document.getElementById('subtotal-display');
@@ -622,10 +679,79 @@ function quoteFormScript(): string {
         totalEl.textContent = fmt(total);
       }
 
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+      function catalog() { return productsByVendor[vendorEl.value] || []; }
+      function findProduct(sku) {
+        return catalog().filter(function (p) { return p.sku === sku; })[0];
+      }
+
+      // Product lines lock SKU and description to the catalog entry (cost
+      // stays editable); custom lines are free text. Either way the inputs
+      // keep the sku[] / description[] form contract.
+      function setMode(row, custom) {
+        row.querySelector('.item-sku').readOnly = !custom;
+        row.querySelector('.item-description').readOnly = !custom;
+        row.setAttribute('data-line-mode', custom ? 'custom' : 'product');
+      }
+
+      function renderOptions(row, selected) {
+        var select = row.querySelector('.item-product');
+        select.innerHTML = '<option value="">Select a product…</option>' +
+          catalog().map(function (p) {
+            return '<option value="' + esc(p.sku) + '">' + esc(p.sku) + ' — ' + esc(p.description) + '</option>';
+          }).join('') +
+          '<option value="' + CUSTOM + '" data-testid="item-custom-toggle">Custom line…</option>';
+        select.value = selected;
+      }
+
+      // Decides product vs custom from the row's current values, so lines
+      // whose SKU isn't in the selected vendor's catalog (or whose stored
+      // description differs from it) are kept untouched as custom lines.
+      // Only an explicit "Custom line…" choice survives a vendor change.
+      function syncRow(row) {
+        var sku = row.querySelector('.item-sku').value;
+        var description = row.querySelector('.item-description').value;
+        var product = findProduct(sku);
+        var explicitCustom = row.hasAttribute('data-custom-explicit');
+        if (!explicitCustom && sku === '' && description === '') {
+          renderOptions(row, '');
+          setMode(row, false);
+        } else if (!explicitCustom && product && product.description === description) {
+          renderOptions(row, sku);
+          setMode(row, false);
+        } else {
+          renderOptions(row, CUSTOM);
+          setMode(row, true);
+        }
+      }
+
+      function onProductChange(row) {
+        var value = row.querySelector('.item-product').value;
+        var skuEl = row.querySelector('.item-sku');
+        var descriptionEl = row.querySelector('.item-description');
+        if (value === CUSTOM) {
+          row.setAttribute('data-custom-explicit', '');
+          setMode(row, true);
+          skuEl.focus();
+          return;
+        }
+        row.removeAttribute('data-custom-explicit');
+        var product = findProduct(value);
+        skuEl.value = product ? product.sku : '';
+        descriptionEl.value = product ? product.description : '';
+        if (product) row.querySelector('.item-unit-price').value = product.list_cost;
+        setMode(row, false);
+        recalc();
+      }
+
       function wireRow(row) {
         row.querySelectorAll('input').forEach(function (input) {
           input.addEventListener('input', recalc);
         });
+        row.querySelector('.item-product').addEventListener('change', function () { onProductChange(row); });
+        syncRow(row);
         row.querySelector('.remove-row-btn').addEventListener('click', function () {
           row.remove();
           recalc();
@@ -640,6 +766,9 @@ function quoteFormScript(): string {
       }
 
       document.getElementById('add-row-btn').addEventListener('click', addRow);
+      vendorEl.addEventListener('change', function () {
+        tbody.querySelectorAll('.item-row').forEach(syncRow);
+      });
       marginEl.addEventListener('input', recalc);
       currencyEl.addEventListener('change', recalc);
 

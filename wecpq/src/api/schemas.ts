@@ -3,6 +3,30 @@ import { z } from "@hono/zod-openapi";
 export const QuoteStatusSchema = z.enum(["Draft", "Sent", "Won", "Lost"]).openapi("QuoteStatus");
 export const QuoteCurrencySchema = z.enum(["EUR", "USD", "GBP"]).openapi("QuoteCurrency");
 
+export const ProductCategorySchema = z.enum(["Hardware", "Subscription", "Support", "Services"]).openapi("ProductCategory");
+
+export const ProductSchema = z
+  .object({
+    id: z.number().int(),
+    sku: z.string().openapi({ example: "FG-100F" }),
+    description: z.string(),
+    vendor: z.string().openapi({ example: "Fortinet" }),
+    category: ProductCategorySchema,
+    list_cost: z.number().openapi({ description: "Cost price; what a quote line's unit_price defaults to" }),
+    active: z.boolean(),
+    created_at: z.string(),
+  })
+  .openapi("Product");
+
+export const ProductListQuerySchema = z.object({
+  vendor: z.string().optional().openapi({ param: { name: "vendor", in: "query" }, example: "Fortinet", description: "Exact vendor name" }),
+  q: z.string().optional().openapi({ param: { name: "q", in: "query" }, example: "FortiGate", description: "Substring match on SKU or description" }),
+});
+
+export const ProductSkuParamSchema = z.object({
+  sku: z.string().openapi({ param: { name: "sku", in: "path" }, example: "FG-100F" }),
+});
+
 export const CustomerSchema = z
   .object({
     id: z.number().int(),

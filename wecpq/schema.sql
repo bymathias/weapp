@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS quote_items;
 DROP TABLE IF EXISTS quotes;
 DROP TABLE IF EXISTS customers;
@@ -37,5 +38,20 @@ CREATE TABLE quote_items (
   line_total REAL NOT NULL
 );
 
+-- Sales price book. Quote lines snapshot sku/description at quote time, so
+-- there is deliberately no foreign key from quote_items: custom lines and
+-- later catalog changes never touch existing quotes.
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sku TEXT NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  vendor TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('Hardware', 'Subscription', 'Support', 'Services')),
+  list_cost REAL NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX idx_products_vendor ON products(vendor);
 CREATE INDEX idx_quotes_customer_id ON quotes(customer_id);
 CREATE INDEX idx_quote_items_quote_id ON quote_items(quote_id);

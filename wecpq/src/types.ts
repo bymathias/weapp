@@ -14,6 +14,18 @@ export type Env = {
 
 export type QuoteStatus = "Draft" | "Sent" | "Won" | "Lost";
 export type QuoteCurrency = "EUR" | "USD" | "GBP";
+export type ProductCategory = "Hardware" | "Subscription" | "Support" | "Services";
+
+export interface Product {
+  id: number;
+  sku: string;
+  description: string;
+  vendor: string;
+  category: ProductCategory;
+  list_cost: number;
+  active: boolean;
+  created_at: string;
+}
 
 export interface Customer {
   id: number;

@@ -1,4 +1,4 @@
-import type { Customer, Quote, QuoteCurrency, QuoteItem, QuoteStatus, QuoteWithItems } from "../types";
+import type { Customer, Product, Quote, QuoteCurrency, QuoteItem, QuoteStatus, QuoteWithItems } from "../types";
 import {
   computeItems,
   computeSellLineTotal,
@@ -266,4 +266,31 @@ export async function updateQuote(
   }
 
   return (await getQuoteByRef(db, ref))!;
+}
+
+type ProductRow = Omit<Product, "active"> & { active: number };
+
+function toProduct(row: ProductRow): Product {
+  return { ...row, active: row.active === 1 };
+}
+
+// Active catalog entries, optionally scoped to one vendor and filtered by a
+// text match on SKU or description.
+export async function listProducts(db: D1Database, opts: { vendor?: string; q?: string } = {}): Promise<Product[]> {
+  const vendor = opts.vendor?.trim() ?? "";
+  const q = opts.q?.trim() ?? "";
+  const { results } = await db
+    .prepare(
+      `SELECT * FROM products
+       WHERE active = 1 AND (?1 = '' OR vendor = ?1) AND (?2 = '' OR sku LIKE ?3 OR description LIKE ?3)
+       ORDER BY vendor, sku`
+    )
+    .bind(vendor, q, `%${q}%`)
+    .all<ProductRow>();
+  return (results ?? []).map(toProduct);
+}
+
+export async function getProductBySku(db: D1Database, sku: string): Promise<Product | null> {
+  const row = await db.prepare(`SELECT * FROM products WHERE sku = ?1`).bind(sku).first<ProductRow>();
+  return row ? toProduct(row) : null;
 }

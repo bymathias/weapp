@@ -2,6 +2,7 @@ import { html, raw } from "hono/html";
 import type { HtmlEscapedString } from "hono/utils/html";
 
 export const ICONS = {
+  products: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>`,
   logo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/><path d="M8 13h8M8 17h5"/></svg>`,
   dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
   customers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.6-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.7 14.7c2.4.4 3.9 2.2 3.9 5.3"/></svg>`,
@@ -140,7 +141,8 @@ const STYLE = `
   }
   input:disabled, select:disabled { background: #f1f2f4; color: var(--muted); }
   .row-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
-  .items-table input { padding: 6px 8px; }
+  .items-table input, .items-table select { padding: 6px 8px; }
+  .items-table input[readonly] { background: var(--bg); color: var(--muted); }
   .items-table td { vertical-align: middle; }
   .totals { display: flex; justify-content: flex-end; gap: 32px; margin-top: 14px; }
   .totals .box { text-align: right; }
@@ -208,7 +210,7 @@ const STYLE = `
 export function layout(
   title: string,
   body: HtmlEscapedString | Promise<HtmlEscapedString> | string,
-  opts: { loggedIn?: boolean; active?: "dashboard" | "customers" } = {}
+  opts: { loggedIn?: boolean; active?: "dashboard" | "customers" | "products" } = {}
 ) {
   return html`<!doctype html>
 <html lang="en">
@@ -229,6 +231,7 @@ export function layout(
         <nav class="pillnav">
           <a href="/" id="nav-dashboard" data-testid="nav-dashboard" class="${opts.active === "dashboard" ? "active" : ""}">${raw(ICONS.dashboard)} Dashboard</a>
           <a href="/customers" id="nav-customers" data-testid="nav-customers" class="${opts.active === "customers" ? "active" : ""}">${raw(ICONS.customers)} Customers</a>
+          <a href="/products" id="nav-products" data-testid="nav-products" class="${opts.active === "products" ? "active" : ""}">${raw(ICONS.products)} Products</a>
         </nav>
         <div class="right">
           <a href="/quotes/new" id="nav-new-quote-btn" data-testid="nav-new-quote-btn" class="btn">New Quote</a>
