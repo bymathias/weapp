@@ -99,7 +99,7 @@ INSERT INTO quote_items (id, quote_id, sku, description, quantity, unit_price, l
   (28, 18, 'C9300-24T', 'Cisco Catalyst 9300 Switch', 4, 4200, 16800),
   (29, 18, 'MX85-HW', 'Cisco Meraki MX85 Security Appliance', 2, 1650, 3300),
   (30, 19, 'M365-E5-ANN', 'Microsoft 365 E5 License (annual)', 90, 57, 5130),
-  (31, 20, 'CP-HARM-EP', 'Check Point Harmony Endpoint (per seat, annual)', 120, 55, 6600),
+  (31, 20, 'CP-HARM-EP', 'Check Point Harmony Endpoint License (per seat)', 120, 55, 6600),
   (32, 21, 'FG-100F', 'FortiGate 100F Firewall Appliance', 6, 1850, 11100),
   (33, 21, 'FS-448E-FPOE', 'FortiSwitch 448E-FPOE', 4, 3100, 12400),
   (34, 22, 'M365-E5-ANN', 'Microsoft 365 E5 License (annual)', 120, 57, 6840),

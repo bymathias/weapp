@@ -6,7 +6,8 @@
     "sales_orders": 6,
     "purchase_orders": 6,
     "supplier_invoices": 4,
-    "materials": 40
+    "materials": 40,
+    "products": 45
   },
   "customers": [
     {
@@ -191,6 +192,7 @@
     {
       "id": 1,
       "material_code": "MAT-0001",
+      "vendor_sku": "FG-100F",
       "description": "FortiGate 100F Firewall Appliance",
       "vendor_id": 1,
       "standard_price": 1850,
@@ -199,6 +201,7 @@
     {
       "id": 2,
       "material_code": "MAT-0002",
+      "vendor_sku": "C9300-24T",
       "description": "Cisco Catalyst 9300 Switch",
       "vendor_id": 2,
       "standard_price": 4200,
@@ -207,6 +210,7 @@
     {
       "id": 3,
       "material_code": "MAT-0003",
+      "vendor_sku": "PA-440",
       "description": "PA-440 Next-Gen Firewall",
       "vendor_id": 3,
       "standard_price": 2100,
@@ -215,6 +219,7 @@
     {
       "id": 4,
       "material_code": "MAT-0004",
+      "vendor_sku": "CP-QS1590",
       "description": "Check Point Quantum Spark 1590 Appliance",
       "vendor_id": 4,
       "standard_price": 980,
@@ -223,7 +228,8 @@
     {
       "id": 5,
       "material_code": "MAT-0005",
-      "description": "CrowdStrike Falcon Insight XDR License (per endpoint)",
+      "vendor_sku": "CS-FAL-XDR",
+      "description": "CrowdStrike Falcon Insight XDR (annual, per endpoint)",
       "vendor_id": 5,
       "standard_price": 65,
       "stock_qty": 500
@@ -231,6 +237,7 @@
     {
       "id": 6,
       "material_code": "MAT-0006",
+      "vendor_sku": "M365-E5-ANN",
       "description": "Microsoft 365 E5 License (annual)",
       "vendor_id": 6,
       "standard_price": 57,
@@ -239,6 +246,7 @@
     {
       "id": 7,
       "material_code": "MAT-0007",
+      "vendor_sku": "VBR-ENT-PLUS",
       "description": "Veeam Backup & Replication Enterprise Plus (per socket)",
       "vendor_id": 7,
       "standard_price": 1150,
@@ -247,6 +255,7 @@
     {
       "id": 8,
       "material_code": "MAT-0008",
+      "vendor_sku": "ZIA-BIZ-ANN",
       "description": "Zscaler Internet Access Business (per user, annual)",
       "vendor_id": 8,
       "standard_price": 42,
@@ -255,6 +264,7 @@
     {
       "id": 9,
       "material_code": "MAT-0009",
+      "vendor_sku": "MX85-HW",
       "description": "Cisco Meraki MX85 Security Appliance",
       "vendor_id": 2,
       "standard_price": 1650,
@@ -263,6 +273,7 @@
     {
       "id": 10,
       "material_code": "MAT-0010",
+      "vendor_sku": "FAZ-200G",
       "description": "FortiAnalyzer 200G",
       "vendor_id": 1,
       "standard_price": 5200,
@@ -271,6 +282,7 @@
     {
       "id": 11,
       "material_code": "MAT-0011",
+      "vendor_sku": "PA-850",
       "description": "PA-850 Next-Gen Firewall",
       "vendor_id": 3,
       "standard_price": 6800,
@@ -279,6 +291,7 @@
     {
       "id": 12,
       "material_code": "MAT-0012",
+      "vendor_sku": "CP-HARM-EP",
       "description": "Check Point Harmony Endpoint License (per seat)",
       "vendor_id": 4,
       "standard_price": 38,
@@ -287,7 +300,8 @@
     {
       "id": 13,
       "material_code": "MAT-0013",
-      "description": "CrowdStrike Falcon Complete MDR (per endpoint)",
+      "vendor_sku": "CS-FAL-COMPLETE",
+      "description": "CrowdStrike Falcon Complete (per endpoint, annual)",
       "vendor_id": 5,
       "standard_price": 110,
       "stock_qty": 350
@@ -295,7 +309,8 @@
     {
       "id": 14,
       "material_code": "MAT-0014",
-      "description": "Microsoft Defender for Endpoint P2 (per user)",
+      "vendor_sku": "MDE-P2",
+      "description": "Microsoft Defender for Endpoint P2",
       "vendor_id": 6,
       "standard_price": 24,
       "stock_qty": 900
@@ -303,6 +318,7 @@
     {
       "id": 15,
       "material_code": "MAT-0015",
+      "vendor_sku": "VONE-SKT",
       "description": "Veeam ONE Monitoring & Analytics (per socket)",
       "vendor_id": 7,
       "standard_price": 340,
@@ -311,6 +327,7 @@
     {
       "id": 16,
       "material_code": "MAT-0016",
+      "vendor_sku": "ZPA-BIZ-ANN",
       "description": "Zscaler Private Access Business (per user, annual)",
       "vendor_id": 8,
       "standard_price": 48,
@@ -319,6 +336,7 @@
     {
       "id": 17,
       "material_code": "MAT-0017",
+      "vendor_sku": "FS-448E-FPOE",
       "description": "FortiSwitch 448E-FPOE",
       "vendor_id": 1,
       "standard_price": 3100,
@@ -327,6 +345,7 @@
     {
       "id": 18,
       "material_code": "MAT-0018",
+      "vendor_sku": "FCT-EMS-EP",
       "description": "FortiClient EMS License (per endpoint)",
       "vendor_id": 1,
       "standard_price": 22,
@@ -335,6 +354,7 @@
     {
       "id": 19,
       "material_code": "MAT-0019",
+      "vendor_sku": "FML-200F",
       "description": "FortiMail 200F Secure Email Gateway",
       "vendor_id": 1,
       "standard_price": 4600,
@@ -343,6 +363,7 @@
     {
       "id": 20,
       "material_code": "MAT-0020",
+      "vendor_sku": "ISE-BASE-LIC",
       "description": "Cisco Identity Services Engine (ISE) License",
       "vendor_id": 2,
       "standard_price": 95,
@@ -351,6 +372,7 @@
     {
       "id": 21,
       "material_code": "MAT-0021",
+      "vendor_sku": "UMB-DNS-ANN",
       "description": "Cisco Umbrella DNS Security (per user, annual)",
       "vendor_id": 2,
       "standard_price": 28,
@@ -359,6 +381,7 @@
     {
       "id": 22,
       "material_code": "MAT-0022",
+      "vendor_sku": "DUO-MFA-ANN",
       "description": "Cisco Duo MFA (per user, annual)",
       "vendor_id": 2,
       "standard_price": 18,
@@ -367,6 +390,7 @@
     {
       "id": 23,
       "material_code": "MAT-0023",
+      "vendor_sku": "PRISMA-ACC-ANN",
       "description": "Prisma Access License (per user, annual)",
       "vendor_id": 3,
       "standard_price": 72,
@@ -375,6 +399,7 @@
     {
       "id": 24,
       "material_code": "MAT-0024",
+      "vendor_sku": "CORTEX-XDR-PRO",
       "description": "Cortex XDR Pro (per endpoint)",
       "vendor_id": 3,
       "standard_price": 85,
@@ -383,6 +408,7 @@
     {
       "id": 25,
       "material_code": "MAT-0025",
+      "vendor_sku": "GP-SUB-ANN",
       "description": "GlobalProtect Subscription (per user, annual)",
       "vendor_id": 3,
       "standard_price": 34,
@@ -391,6 +417,7 @@
     {
       "id": 26,
       "material_code": "MAT-0026",
+      "vendor_sku": "CP-CG-NETSEC",
       "description": "Check Point CloudGuard Network Security",
       "vendor_id": 4,
       "standard_price": 5400,
@@ -399,6 +426,7 @@
     {
       "id": 27,
       "material_code": "MAT-0027",
+      "vendor_sku": "CP-HARM-EMAIL",
       "description": "Check Point Harmony Email & Collaboration (per seat)",
       "vendor_id": 4,
       "standard_price": 26,
@@ -407,6 +435,7 @@
     {
       "id": 28,
       "material_code": "MAT-0028",
+      "vendor_sku": "CP-MAESTRO-ORCH",
       "description": "Check Point Quantum Maestro Orchestrator",
       "vendor_id": 4,
       "standard_price": 12500,
@@ -415,6 +444,7 @@
     {
       "id": 29,
       "material_code": "MAT-0029",
+      "vendor_sku": "CS-FAL-PREV",
       "description": "CrowdStrike Falcon Prevent (per endpoint)",
       "vendor_id": 5,
       "standard_price": 45,
@@ -423,6 +453,7 @@
     {
       "id": 30,
       "material_code": "MAT-0030",
+      "vendor_sku": "CS-FAL-ITP",
       "description": "CrowdStrike Falcon Identity Threat Protection (per user)",
       "vendor_id": 5,
       "standard_price": 58,
@@ -431,6 +462,7 @@
     {
       "id": 31,
       "material_code": "MAT-0031",
+      "vendor_sku": "CS-FAL-CLOUD",
       "description": "CrowdStrike Falcon Cloud Security (per workload)",
       "vendor_id": 5,
       "standard_price": 130,
@@ -439,6 +471,7 @@
     {
       "id": 32,
       "material_code": "MAT-0032",
+      "vendor_sku": "SENTINEL-GB",
       "description": "Microsoft Sentinel (per GB ingested, monthly)",
       "vendor_id": 6,
       "standard_price": 2.75,
@@ -447,6 +480,7 @@
     {
       "id": 33,
       "material_code": "MAT-0033",
+      "vendor_sku": "ENTRA-P2",
       "description": "Microsoft Entra ID P2 License (per user)",
       "vendor_id": 6,
       "standard_price": 9,
@@ -455,6 +489,7 @@
     {
       "id": 34,
       "material_code": "MAT-0034",
+      "vendor_sku": "INTUNE-USR",
       "description": "Microsoft Intune License (per user)",
       "vendor_id": 6,
       "standard_price": 8,
@@ -463,6 +498,7 @@
     {
       "id": 35,
       "material_code": "MAT-0035",
+      "vendor_sku": "VBO-M365",
       "description": "Veeam Backup for Microsoft 365 (per user)",
       "vendor_id": 7,
       "standard_price": 4,
@@ -471,6 +507,7 @@
     {
       "id": 36,
       "material_code": "MAT-0036",
+      "vendor_sku": "VRO-SKT",
       "description": "Veeam Recovery Orchestrator (per socket)",
       "vendor_id": 7,
       "standard_price": 950,
@@ -479,6 +516,7 @@
     {
       "id": 37,
       "material_code": "MAT-0037",
+      "vendor_sku": "VCDP-VM",
       "description": "Veeam CDP for Continuous Data Protection (per VM)",
       "vendor_id": 7,
       "standard_price": 210,
@@ -487,6 +525,7 @@
     {
       "id": 38,
       "material_code": "MAT-0038",
+      "vendor_sku": "ZDX-ANN",
       "description": "Zscaler Digital Experience (per user, annual)",
       "vendor_id": 8,
       "standard_price": 20,
@@ -495,6 +534,7 @@
     {
       "id": 39,
       "material_code": "MAT-0039",
+      "vendor_sku": "ZCP-WKLD",
       "description": "Zscaler Cloud Protection (per workload)",
       "vendor_id": 8,
       "standard_price": 95,
@@ -503,10 +543,373 @@
     {
       "id": 40,
       "material_code": "MAT-0040",
+      "vendor_sku": "ZDEC-ANN",
       "description": "Zscaler Deception (per user, annual)",
       "vendor_id": 8,
       "standard_price": 30,
       "stock_qty": 600
+    }
+  ],
+  "products": [
+    {
+      "sku": "FG-100F",
+      "description": "FortiGate 100F Firewall Appliance",
+      "vendor": "Fortinet",
+      "list_cost": 1850,
+      "category": "Hardware",
+      "material_code": "MAT-0001"
+    },
+    {
+      "sku": "C9300-24T",
+      "description": "Cisco Catalyst 9300 Switch",
+      "vendor": "Cisco",
+      "list_cost": 4200,
+      "category": "Hardware",
+      "material_code": "MAT-0002"
+    },
+    {
+      "sku": "PA-440",
+      "description": "PA-440 Next-Gen Firewall",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 2100,
+      "category": "Hardware",
+      "material_code": "MAT-0003"
+    },
+    {
+      "sku": "CP-QS1590",
+      "description": "Check Point Quantum Spark 1590 Appliance",
+      "vendor": "Check Point",
+      "list_cost": 980,
+      "category": "Hardware",
+      "material_code": "MAT-0004"
+    },
+    {
+      "sku": "CS-FAL-XDR",
+      "description": "CrowdStrike Falcon Insight XDR (annual, per endpoint)",
+      "vendor": "CrowdStrike",
+      "list_cost": 65,
+      "category": "Subscription",
+      "material_code": "MAT-0005"
+    },
+    {
+      "sku": "M365-E5-ANN",
+      "description": "Microsoft 365 E5 License (annual)",
+      "vendor": "Microsoft",
+      "list_cost": 57,
+      "category": "Subscription",
+      "material_code": "MAT-0006"
+    },
+    {
+      "sku": "VBR-ENT-PLUS",
+      "description": "Veeam Backup & Replication Enterprise Plus (per socket)",
+      "vendor": "Veeam",
+      "list_cost": 1150,
+      "category": "Subscription",
+      "material_code": "MAT-0007"
+    },
+    {
+      "sku": "ZIA-BIZ-ANN",
+      "description": "Zscaler Internet Access Business (per user, annual)",
+      "vendor": "Zscaler",
+      "list_cost": 42,
+      "category": "Subscription",
+      "material_code": "MAT-0008"
+    },
+    {
+      "sku": "MX85-HW",
+      "description": "Cisco Meraki MX85 Security Appliance",
+      "vendor": "Cisco",
+      "list_cost": 1650,
+      "category": "Hardware",
+      "material_code": "MAT-0009"
+    },
+    {
+      "sku": "FAZ-200G",
+      "description": "FortiAnalyzer 200G",
+      "vendor": "Fortinet",
+      "list_cost": 5200,
+      "category": "Hardware",
+      "material_code": "MAT-0010"
+    },
+    {
+      "sku": "PA-850",
+      "description": "PA-850 Next-Gen Firewall",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 6800,
+      "category": "Hardware",
+      "material_code": "MAT-0011"
+    },
+    {
+      "sku": "CP-HARM-EP",
+      "description": "Check Point Harmony Endpoint License (per seat)",
+      "vendor": "Check Point",
+      "list_cost": 55,
+      "category": "Subscription",
+      "material_code": "MAT-0012"
+    },
+    {
+      "sku": "CS-FAL-COMPLETE",
+      "description": "CrowdStrike Falcon Complete (per endpoint, annual)",
+      "vendor": "CrowdStrike",
+      "list_cost": 85,
+      "category": "Subscription",
+      "material_code": "MAT-0013"
+    },
+    {
+      "sku": "MDE-P2",
+      "description": "Microsoft Defender for Endpoint P2",
+      "vendor": "Microsoft",
+      "list_cost": 12,
+      "category": "Subscription",
+      "material_code": "MAT-0014"
+    },
+    {
+      "sku": "VONE-SKT",
+      "description": "Veeam ONE Monitoring & Analytics (per socket)",
+      "vendor": "Veeam",
+      "list_cost": 340,
+      "category": "Subscription",
+      "material_code": "MAT-0015"
+    },
+    {
+      "sku": "ZPA-BIZ-ANN",
+      "description": "Zscaler Private Access Business (per user, annual)",
+      "vendor": "Zscaler",
+      "list_cost": 38,
+      "category": "Subscription",
+      "material_code": "MAT-0016"
+    },
+    {
+      "sku": "FS-448E-FPOE",
+      "description": "FortiSwitch 448E-FPOE",
+      "vendor": "Fortinet",
+      "list_cost": 3100,
+      "category": "Hardware",
+      "material_code": "MAT-0017"
+    },
+    {
+      "sku": "FCT-EMS-EP",
+      "description": "FortiClient EMS License (per endpoint)",
+      "vendor": "Fortinet",
+      "list_cost": 22,
+      "category": "Subscription",
+      "material_code": "MAT-0018"
+    },
+    {
+      "sku": "FML-200F",
+      "description": "FortiMail 200F Secure Email Gateway",
+      "vendor": "Fortinet",
+      "list_cost": 4600,
+      "category": "Hardware",
+      "material_code": "MAT-0019"
+    },
+    {
+      "sku": "ISE-BASE-LIC",
+      "description": "Cisco Identity Services Engine (ISE) License",
+      "vendor": "Cisco",
+      "list_cost": 95,
+      "category": "Subscription",
+      "material_code": "MAT-0020"
+    },
+    {
+      "sku": "UMB-DNS-ANN",
+      "description": "Cisco Umbrella DNS Security (per user, annual)",
+      "vendor": "Cisco",
+      "list_cost": 28,
+      "category": "Subscription",
+      "material_code": "MAT-0021"
+    },
+    {
+      "sku": "DUO-MFA-ANN",
+      "description": "Cisco Duo MFA (per user, annual)",
+      "vendor": "Cisco",
+      "list_cost": 18,
+      "category": "Subscription",
+      "material_code": "MAT-0022"
+    },
+    {
+      "sku": "PRISMA-ACC-ANN",
+      "description": "Prisma Access License (per user, annual)",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 72,
+      "category": "Subscription",
+      "material_code": "MAT-0023"
+    },
+    {
+      "sku": "CORTEX-XDR-PRO",
+      "description": "Cortex XDR Pro (per endpoint)",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 85,
+      "category": "Subscription",
+      "material_code": "MAT-0024"
+    },
+    {
+      "sku": "GP-SUB-ANN",
+      "description": "GlobalProtect Subscription (per user, annual)",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 34,
+      "category": "Subscription",
+      "material_code": "MAT-0025"
+    },
+    {
+      "sku": "CP-CG-NETSEC",
+      "description": "Check Point CloudGuard Network Security",
+      "vendor": "Check Point",
+      "list_cost": 5400,
+      "category": "Subscription",
+      "material_code": "MAT-0026"
+    },
+    {
+      "sku": "CP-HARM-EMAIL",
+      "description": "Check Point Harmony Email & Collaboration (per seat)",
+      "vendor": "Check Point",
+      "list_cost": 26,
+      "category": "Subscription",
+      "material_code": "MAT-0027"
+    },
+    {
+      "sku": "CP-MAESTRO-ORCH",
+      "description": "Check Point Quantum Maestro Orchestrator",
+      "vendor": "Check Point",
+      "list_cost": 12500,
+      "category": "Hardware",
+      "material_code": "MAT-0028"
+    },
+    {
+      "sku": "CS-FAL-PREV",
+      "description": "CrowdStrike Falcon Prevent (per endpoint)",
+      "vendor": "CrowdStrike",
+      "list_cost": 45,
+      "category": "Subscription",
+      "material_code": "MAT-0029"
+    },
+    {
+      "sku": "CS-FAL-ITP",
+      "description": "CrowdStrike Falcon Identity Threat Protection (per user)",
+      "vendor": "CrowdStrike",
+      "list_cost": 58,
+      "category": "Subscription",
+      "material_code": "MAT-0030"
+    },
+    {
+      "sku": "CS-FAL-CLOUD",
+      "description": "CrowdStrike Falcon Cloud Security (per workload)",
+      "vendor": "CrowdStrike",
+      "list_cost": 130,
+      "category": "Subscription",
+      "material_code": "MAT-0031"
+    },
+    {
+      "sku": "SENTINEL-GB",
+      "description": "Microsoft Sentinel (per GB ingested, monthly)",
+      "vendor": "Microsoft",
+      "list_cost": 2.75,
+      "category": "Subscription",
+      "material_code": "MAT-0032"
+    },
+    {
+      "sku": "ENTRA-P2",
+      "description": "Microsoft Entra ID P2 License (per user)",
+      "vendor": "Microsoft",
+      "list_cost": 9,
+      "category": "Subscription",
+      "material_code": "MAT-0033"
+    },
+    {
+      "sku": "INTUNE-USR",
+      "description": "Microsoft Intune License (per user)",
+      "vendor": "Microsoft",
+      "list_cost": 8,
+      "category": "Subscription",
+      "material_code": "MAT-0034"
+    },
+    {
+      "sku": "VBO-M365",
+      "description": "Veeam Backup for Microsoft 365 (per user)",
+      "vendor": "Veeam",
+      "list_cost": 4,
+      "category": "Subscription",
+      "material_code": "MAT-0035"
+    },
+    {
+      "sku": "VRO-SKT",
+      "description": "Veeam Recovery Orchestrator (per socket)",
+      "vendor": "Veeam",
+      "list_cost": 950,
+      "category": "Subscription",
+      "material_code": "MAT-0036"
+    },
+    {
+      "sku": "VCDP-VM",
+      "description": "Veeam CDP for Continuous Data Protection (per VM)",
+      "vendor": "Veeam",
+      "list_cost": 210,
+      "category": "Subscription",
+      "material_code": "MAT-0037"
+    },
+    {
+      "sku": "ZDX-ANN",
+      "description": "Zscaler Digital Experience (per user, annual)",
+      "vendor": "Zscaler",
+      "list_cost": 20,
+      "category": "Subscription",
+      "material_code": "MAT-0038"
+    },
+    {
+      "sku": "ZCP-WKLD",
+      "description": "Zscaler Cloud Protection (per workload)",
+      "vendor": "Zscaler",
+      "list_cost": 95,
+      "category": "Subscription",
+      "material_code": "MAT-0039"
+    },
+    {
+      "sku": "ZDEC-ANN",
+      "description": "Zscaler Deception (per user, annual)",
+      "vendor": "Zscaler",
+      "list_cost": 30,
+      "category": "Subscription",
+      "material_code": "MAT-0040"
+    },
+    {
+      "sku": "FC-247-1Y",
+      "description": "FortiCare 24x7 Support (1yr)",
+      "vendor": "Fortinet",
+      "list_cost": 450,
+      "category": "Support",
+      "material_code": null
+    },
+    {
+      "sku": "PA-TP-1Y",
+      "description": "Threat Prevention Subscription (1yr)",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 650,
+      "category": "Subscription",
+      "material_code": null
+    },
+    {
+      "sku": "PS-DEPLOY",
+      "description": "Professional Services - Deployment",
+      "vendor": "Palo Alto Networks",
+      "list_cost": 175,
+      "category": "Services",
+      "material_code": null
+    },
+    {
+      "sku": "PS-MIGRATE",
+      "description": "Deployment & Migration Services",
+      "vendor": "Zscaler",
+      "list_cost": 190,
+      "category": "Services",
+      "material_code": null
+    },
+    {
+      "sku": "PS-ONBOARD",
+      "description": "Onboarding & Training Services",
+      "vendor": "Veeam",
+      "list_cost": 200,
+      "category": "Services",
+      "material_code": null
     }
   ],
   "wecpq": {
@@ -1137,7 +1540,7 @@
         "id": 31,
         "quote_id": 20,
         "sku": "CP-HARM-EP",
-        "description": "Check Point Harmony Endpoint (per seat, annual)",
+        "description": "Check Point Harmony Endpoint License (per seat)",
         "quantity": 120,
         "unit_price": 55,
         "line_total": 6600
