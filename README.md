@@ -37,6 +37,14 @@ The apps never call each other. They are linked by:
   Customers share `ref_id`s across both apps, and every seeded sales order
   references a WeCPQ quote. Each app's `scripts/gen-seed.mjs` generates its
   own `seed.sql` / `reset.sql` slice from it.
+- **Product ↔ material mapping** — WeCPQ's `products` (the sales price
+  book) are a superset of WeSAP's `materials` (stocked items). The key is
+  the vendor SKU: quote line `sku` → `materials.vendor_sku`
+  (`GET /api/materials/by-vendor-sku/{sku}` in WeSAP) → `material_code`.
+  404 with a catalog product of the quote's vendor = non-stocked line
+  (support, subscription, services), kept as a text line on the SO. A SKU
+  not in the catalog, or a catalog product of another vendor (FortiCare on
+  the CrowdStrike quote Q-2026-0009), is an **unmatched** line → flagged.
 
 `demo/customer-pos/` holds the customer Purchase Orders the bot ingests in
 the Order-to-Cash scenarios. They are generated from
@@ -71,6 +79,8 @@ order and how to load them into the demo mailbox.
 
 Changes to existing scenario figures, the full list of new scenarios, the
 D-01 to D-24 demo catalogue and API changes are in [`docs/CHANGES-multi-po.md`](docs/CHANGES-multi-po.md).
+The shared product catalog (WeCPQ products, WeSAP `vendor_sku`, quote-form
+product picker) is described in [`docs/CHANGES-product-catalog.md`](docs/CHANGES-product-catalog.md).
 
 ## Docs
 
@@ -106,8 +116,11 @@ the regenerated SQL alongside it.
 database without dropping it, apply the additive migrations in order, then
 run the data reset to load the current demo data:
 
-- WeCPQ: `migrations/0001_add_quote_terms.sql` (`npm run db:migrate-quote-terms:remote -w wecpq`)
+- WeCPQ: `migrations/0001_add_quote_terms.sql` (`npm run db:migrate-quote-terms:remote -w wecpq`),
+  `0002_add_products.sql` (`npm run db:migrate-products:remote -w wecpq`)
 - WeSAP: `migrations/0003_so_po_quote_unique.sql`,
   `0004_add_so_item_quote_sku.sql`, `0005_so_reject_case_billing_quote.sql`
+  `0006_add_material_vendor_sku.sql`
   (`npm run db:migrate-so-po-quote-unique:remote -w wesap`, then
-  `db:migrate-so-item-quote-sku:remote`, then `db:migrate-so-reject-case:remote`)
+  `db:migrate-so-item-quote-sku:remote`, `db:migrate-so-reject-case:remote`,
+  `db:migrate-material-vendor-sku:remote`)

@@ -31,7 +31,7 @@ deployed Worker, so the deployed values never appear in this repo.
 
 ```
 schema.sql          D1 table definitions (full schema, fresh installs)
-seed.sql             deterministic demo data (15 customers, 24 quotes)
+seed.sql             deterministic demo data (15 customers, 25 quotes, 45 products)
 migrations/          additive migrations for an existing DB (schema.sql
                        already has the result for fresh installs)
 src/
@@ -40,7 +40,7 @@ src/
   lib/                totals math, session cookies, bearer tokens
   db/queries.ts        D1 access layer (also computes totals server-side)
   api/                 zod-openapi routes, schemas, /oauth/token
-  ui/                  server-rendered pages (login, dashboard, customer, quote)
+  ui/                  server-rendered pages (login, dashboard, customer, quote, products)
   pdf.ts               pdf-lib quote PDF generation
 ```
 
@@ -148,6 +148,24 @@ Tokens expire after 1 hour.
 - Quote items additionally return the computed customer prices
   `sell_unit_price` and `sell_line_total` (see Business rules).
 
+### Products
+
+The product catalog is the sales price book the quote form picks lines
+from: `sku` (vendor part number, unique), `description`, `vendor` (one of
+the eight quote vendors), `category` (`Hardware` | `Subscription` |
+`Support` | `Services`), `list_cost` (cost price, the default
+`unit_price` of a quote line) and `active`.
+
+- `GET /api/products?vendor=Fortinet&q=forti` — active products; both
+  filters optional (`vendor` exact, `q` substring of SKU or description).
+- `GET /api/products/{sku}` — one product, `404` if unknown.
+
+Quote lines **snapshot** SKU and description (no foreign key to
+`products`), so a quote can carry custom lines that are not in the
+catalog, and catalog changes never alter existing quotes. WeCPQ does not
+know WeSAP material codes; the link is the SKU (WeSAP
+`materials.vendor_sku`).
+
 ### Quote PDF
 
 `GET /api/quotes/{ref}/pdf` returns the customer-facing quote: header
@@ -158,6 +176,33 @@ repeated, totals after the last line, "Quote <ref> · Page n of N" on every
 page) — nothing is truncated or omitted. Add `?download=1` to get
 `Content-Disposition: attachment` (default is `inline`); the UI's
 **Download PDF** button uses it.
+
+## Quote form
+
+Each line item has a **Product** select (`data-testid="item-product"`)
+scoped to the quote's vendor. Picking a product fills SKU, description and
+unit cost (SKU and description become read-only; the cost stays
+editable). The last option, **Custom line…**
+(`data-testid="item-custom-toggle"`), switches the line to free-text SKU
+and description for ad-hoc services.
+
+- Changing the quote vendor re-scopes every line: product lines whose SKU
+  isn't in the new vendor's catalog turn into custom lines with their values
+  kept, and turn back if the vendor is switched back. An explicit **Custom
+  line…** choice stays custom.
+- When editing, a line whose SKU isn't in the vendor's catalog (or whose
+  stored description differs from it) opens as a custom line, unchanged.
+- The submitted form is unchanged: `sku[]`, `description[]`,
+  `quantity[]`, `unit_price[]`; the product select has no `name`. The
+  server accepts any SKU (unknown = custom line) and recomputes all totals.
+- Existing selectors (`item-row`, `item-sku`, `item-description`,
+  `item-quantity`, `item-unit-price`, `item-line-total`, `remove-row-btn`,
+  `add-row-btn`) are unchanged. Rows carry
+  `data-line-mode="product" | "custom"`.
+
+`/products` (nav **Products**, `nav-products`) lists the catalog read-only,
+filterable by vendor (`product-vendor-filter`) and text
+(`product-search-input`); rows are `product-row` with `data-sku`.
 
 ## Adding WeCPQ as a UiPath connector
 
@@ -207,9 +252,12 @@ security scheme.
 ## Seed data
 
 `seed.sql` creates 15 fictional IT-sector customers (`CUST-0001`…`CUST-0015`)
-and 24 quotes (`Q-2026-0001`…`Q-2026-0024`) spanning all four statuses,
+and 25 quotes (`Q-2026-0001`…`Q-2026-0025`) spanning all four statuses,
 including several Won quotes (to demo the lock), quotes with multiple
 line items, and the multi-PO demo quotes (Q-2026-0021…0024, including the
-expired Q-2026-0024). It is generated from `demo/demo-seed-data.json`
-(`npm run seed:gen`). Re-running `db:migrate:local`/`remote` drops and recreates the
+expired Q-2026-0024), plus 45 catalog products: one per WeSAP material
+(40) and 5 non-stocked SKUs (FortiCare support, Threat Prevention
+subscription, three professional-services SKUs). It is generated from
+`demo/demo-seed-data.json` (`npm run seed:gen`), which fails if a quote
+line SKU is missing from the catalog or its description differs. Re-running `db:migrate:local`/`remote` drops and recreates the
 schema, so re-seeding always yields the same data.

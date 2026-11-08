@@ -16,7 +16,7 @@ API-based automation.
 npm run dev                 # wrangler dev (Miniflare) on :8787
 npm run typecheck           # tsc --noEmit
 npm run db:migrate:local    # drop/recreate schema against local D1
-npm run db:seed:local       # load seed.sql (15 customers, 24 quotes) into local D1
+npm run db:seed:local       # load seed.sql (15 customers, 25 quotes, 45 products) into local D1
 npm run db:migrate:remote   # same, against the deployed D1 database
 npm run db:seed:remote
 npm run deploy               # wrangler deploy
@@ -77,9 +77,17 @@ surfaces can't drift:
 **Data layer** (`src/db/queries.ts`) is the only place that touches D1
 directly; it also owns quote-ref generation (`Q-<year>-<seq>`, in
 `totals.ts`'s `nextQuoteRef`) and the totals computation on create/update.
-Types for `Customer`/`Quote`/`QuoteItem`/`QuoteWithItems` live in
-`src/types.ts`, mirrored by zod schemas in `src/api/schemas.ts` for the
+Types for `Customer`/`Quote`/`QuoteItem`/`QuoteWithItems`/`Product` live
+in `src/types.ts`, mirrored by zod schemas in `src/api/schemas.ts` for the
 OpenAPI surface.
+
+**Products** (`products` table, `GET /api/products`) are the sales price
+book. `quote_items` deliberately has no foreign key to them: lines snapshot
+`sku`/`description`, so custom lines and catalog changes never break a
+quote. WeSAP's `material_code` is not stored here; the link to a WeSAP
+material is the SKU (`materials.vendor_sku` there). `scripts/gen-seed.mjs`
+also writes `migrations/0002_add_products.sql` and fails if a quote SKU is
+missing from the catalog or its description differs.
 
 **UI rendering** (`src/ui/pages.ts`, `src/ui/layout.ts`) uses Hono's
 `html` template tag — no client framework. Every interactive element
@@ -87,7 +95,13 @@ carries both a stable `id` and a `data-testid` attribute; when adding UI,
 follow the existing naming convention (e.g. `data-testid="quote-status-badge"`)
 since that's the whole point of this app. Line-item rows in the quote
 form are client-side add/remove via a `<template>` element
-(`#row-template`) — see the inline script in `pages.ts`.
+(`#row-template`) — see the inline script in `pages.ts`. Each row has a
+product select (`item-product`) filled client-side from the catalog JSON
+embedded in that script, scoped to the selected vendor; picking a product
+fills the `sku[]`/`description[]`/`unit_price[]` inputs, "Custom line…"
+(`item-custom-toggle`) makes them free text, and lines not in the vendor's
+catalog are shown as custom. The submitted form contract is unchanged, and
+the server accepts any SKU.
 
 **PDF generation** (`src/pdf.ts`) uses `pdf-lib` directly (no headless
 browser, since Workers can't run one).

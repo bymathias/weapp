@@ -189,6 +189,27 @@ sales order already exists with the same `customer_po_number` +
 A partial unique index (`idx_so_po_quote`) enforces the same rule in the
 database. Rejecting the existing order frees the pair.
 
+### Mapping quote lines to materials
+
+Every material has a unique `vendor_sku` (vendor part number), equal to
+the SKU WeCPQ uses on quote lines and in its product catalog. The bot maps
+each quote line by key, not by description:
+
+- `GET /api/materials/by-vendor-sku/{sku}` → the material (e.g. `FG-100F`
+  → `MAT-0001`, `PA-440` → `MAT-0003`), or **404** when the SKU is not a
+  stocked material (e.g. `FC-247-1Y`, `PS-DEPLOY`).
+- Found: send the sales order line with `material_code` and `quote_sku`.
+- 404 and the SKU is a WeCPQ catalog product of the quote's vendor: a
+  non-stocked line (support, subscription, services), sent without
+  `material_code` (text line), still with `quote_sku`.
+- 404 and the SKU is not in the WeCPQ catalog, or belongs to another
+  vendor: an unmatched line → flagged for a person (D-11: FortiCare on
+  the CrowdStrike quote Q-2026-0009).
+
+The **Materials** page (`/materials`, nav `nav-materials`) lists the
+master with a Vendor SKU column (`material-vendor-sku`), and the purchase
+order material dropdown labels read `MAT-0001 — <description> (FG-100F)`.
+
 ### Multi-PO helpers
 
 - `GET /api/sales-orders` accepts optional exact-match filters, combined
@@ -263,7 +284,7 @@ already-matched `customer_po_number` and `source_quote_ref`.
 
 `seed.sql` creates the 15 WeCPQ-matching customers (`CUST-0001`…`CUST-0015`,
 each with a `credit_limit`), 8 vendors (`VEND-0001`…), 40 materials
-(`MAT-0001`…), and a spread of documents across both processes, including:
+(`MAT-0001`…, each with a unique `vendor_sku`), and a spread of documents across both processes, including:
 
 - A **pre-blocked supplier invoice** (`5100000002`, price >5% over its PO)
   ready to demo Release → Pay.
