@@ -60,7 +60,7 @@ const blocks = [
   insertBlock(
     "Materials (demo-seed-data.json .materials)",
     "materials",
-    ["id", "material_code", "description", "vendor_id", "standard_price", "stock_qty"],
+    ["id", "material_code", "vendor_sku", "description", "vendor_id", "standard_price", "stock_qty"],
     materials
   ),
   insertBlock(

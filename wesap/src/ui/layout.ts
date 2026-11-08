@@ -19,15 +19,16 @@ export const ICONS = {
   incomingPayments: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="7" width="14" height="11" rx="2"/><path d="M8 11h14"/><path d="M2 18h6v-6"/><path d="M2 18l8-8"/></svg>`,
 };
 
-const NAV_ITEMS: { key: "launchpad" | "customers"; href: string; icon: string; label: string; testid: string }[] = [
+const NAV_ITEMS: { key: "launchpad" | "customers" | "materials"; href: string; icon: string; label: string; testid: string }[] = [
   { key: "launchpad", href: "/", icon: ICONS.home, label: "Home", testid: "nav-home" },
   { key: "customers", href: "/customers", icon: ICONS.customer, label: "Customers", testid: "nav-customers" },
+  { key: "materials", href: "/materials", icon: ICONS.gr, label: "Materials", testid: "nav-materials" },
 ];
 
 export function layout(
   title: string,
   body: HtmlEscapedString | Promise<HtmlEscapedString> | string,
-  opts: { loggedIn?: boolean; active?: "launchpad" | "worklist" | "customers" } = {}
+  opts: { loggedIn?: boolean; active?: "launchpad" | "worklist" | "customers" | "materials" } = {}
 ) {
   return html`<!doctype html>
 <html lang="en">

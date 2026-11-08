@@ -1,7 +1,7 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import type { Env } from "../../types";
-import { createCustomer, getCustomerByRefId, getMaterialByCode, getVendorByRefId, listCustomers, listMaterials, listVendors } from "../../db/master";
-import { CustomerCreateSchema, CustomerRefParamSchema, CustomerSchema, ErrorSchema, MaterialCodeParamSchema, MaterialSchema, VendorRefParamSchema, VendorSchema } from "../schemas";
+import { createCustomer, getCustomerByRefId, getMaterialByCode, getMaterialByVendorSku, getVendorByRefId, listCustomers, listMaterials, listVendors } from "../../db/master";
+import { CustomerCreateSchema, CustomerRefParamSchema, CustomerSchema, ErrorSchema, MaterialCodeParamSchema, MaterialSchema, VendorRefParamSchema, VendorSkuParamSchema, VendorSchema } from "../schemas";
 
 // Master data — customers, vendors, materials — for populating forms and
 // resolving refs. Vendors/materials are read-only (not part of the spec);
@@ -102,6 +102,29 @@ export function registerMasterRoutes(api: OpenAPIHono<Env>) {
       responses: { 200: { description: "List of materials", content: { "application/json": { schema: z.array(MaterialSchema) } } } },
     }),
     async (c) => c.json(await listMaterials(c.env.DB), 200)
+  );
+
+  api.openapi(
+    createRoute({
+      method: "get",
+      path: "/materials/by-vendor-sku/{sku}",
+      tags: ["Master Data"],
+      summary: "Get a material by vendor SKU",
+      description:
+        "Maps a WeCPQ quote line SKU to its WeSAP material. 404 means the line is not a stocked material (support, subscription or services sold from the WeCPQ catalog only) and is kept as a text line on the sales order.",
+      security: [{ Bearer: [] }],
+      request: { params: VendorSkuParamSchema },
+      responses: {
+        200: { description: "Material", content: { "application/json": { schema: MaterialSchema } } },
+        404: { description: "No material with this vendor SKU", content: { "application/json": { schema: ErrorSchema } } },
+      },
+    }),
+    async (c) => {
+      const { sku } = c.req.valid("param");
+      const material = await getMaterialByVendorSku(c.env.DB, sku);
+      if (!material) return c.json({ error: "not_found", message: "No material with this vendor SKU" }, 404);
+      return c.json(material, 200);
+    }
   );
 
   api.openapi(

@@ -47,6 +47,7 @@ export const MaterialSchema = z
   .object({
     id: z.number().int(),
     material_code: z.string(),
+    vendor_sku: z.string().openapi({ description: "Vendor part number; equals the WeCPQ quote line SKU", example: "FG-100F" }),
     description: z.string(),
     vendor_id: z.number().int(),
     standard_price: z.number(),
@@ -63,6 +64,9 @@ export const VendorRefParamSchema = z.object({
 });
 export const MaterialCodeParamSchema = z.object({
   code: z.string().openapi({ param: { name: "code", in: "path" }, example: "MAT-0001" }),
+});
+export const VendorSkuParamSchema = z.object({
+  sku: z.string().openapi({ param: { name: "sku", in: "path" }, example: "FG-100F" }),
 });
 
 // Purchase-to-Pay ----------------------------------------------------------------

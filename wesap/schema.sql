@@ -43,6 +43,7 @@ CREATE TABLE vendors (
 CREATE TABLE materials (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   material_code TEXT NOT NULL UNIQUE,
+  vendor_sku TEXT NOT NULL UNIQUE,
   description TEXT NOT NULL,
   vendor_id INTEGER NOT NULL REFERENCES vendors(id),
   standard_price REAL NOT NULL,

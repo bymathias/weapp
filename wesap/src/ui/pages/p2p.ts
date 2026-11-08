@@ -115,12 +115,12 @@ export function newPurchaseOrderPage(vendors: Vendor[], materials: Material[], o
 
   // Materials scoped by vendor ref_id, so the item dropdown only ever offers
   // materials that belong to the selected vendor.
-  const materialsByVendor: Record<string, { code: string; description: string; price: number }[]> = {};
+  const materialsByVendor: Record<string, { code: string; vendorSku: string; description: string; price: number }[]> = {};
   for (const v of vendors) materialsByVendor[v.ref_id] = [];
   const vendorRefById = new Map(vendors.map((v) => [v.id, v.ref_id]));
   for (const m of materials) {
     const vendorRef = vendorRefById.get(m.vendor_id);
-    if (vendorRef) materialsByVendor[vendorRef].push({ code: m.material_code, description: m.description, price: m.standard_price });
+    if (vendorRef) materialsByVendor[vendorRef].push({ code: m.material_code, vendorSku: m.vendor_sku, description: m.description, price: m.standard_price });
   }
 
   return layout(
@@ -160,7 +160,7 @@ export function newPurchaseOrderPage(vendors: Vendor[], materials: Material[], o
   );
 }
 
-function poFormScript(materialsByVendor: Record<string, { code: string; description: string; price: number }[]>): string {
+function poFormScript(materialsByVendor: Record<string, { code: string; vendorSku: string; description: string; price: number }[]>): string {
   // < guards against a stray "</script" inside the JSON breaking out of the tag.
   const data = JSON.stringify(materialsByVendor).replace(/</g, "\\u003c");
   return `
@@ -184,7 +184,7 @@ function poFormScript(materialsByVendor: Record<string, { code: string; descript
       }
       function rowHtml(materials) {
         var options = materials.map(function (m) {
-          return '<option value="' + m.code + '" data-price="' + m.price + '">' + m.code + ' — ' + m.description + '</option>';
+          return '<option value="' + m.code + '" data-price="' + m.price + '">' + m.code + ' — ' + m.description + ' (' + m.vendorSku + ')</option>';
         }).join('');
         var price = materials[0] ? materials[0].price : 0;
         return '<tr class="item-row" data-testid="po-item-row">' +

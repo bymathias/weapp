@@ -40,6 +40,7 @@ export interface Vendor {
 export interface Material {
   id: number;
   material_code: string;
+  vendor_sku: string;
   description: string;
   vendor_id: number;
   standard_price: number;

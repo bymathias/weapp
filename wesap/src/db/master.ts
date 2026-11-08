@@ -57,6 +57,10 @@ export async function getMaterial(db: D1Database, id: number): Promise<Material 
   return (await db.prepare(`SELECT * FROM materials WHERE id = ?1`).bind(id).first<Material>()) ?? null;
 }
 
+export async function getMaterialByVendorSku(db: D1Database, vendorSku: string): Promise<Material | null> {
+  return (await db.prepare(`SELECT * FROM materials WHERE vendor_sku = ?1`).bind(vendorSku).first<Material>()) ?? null;
+}
+
 export async function getMaterialByCode(db: D1Database, code: string): Promise<Material | null> {
   return (await db.prepare(`SELECT * FROM materials WHERE material_code = ?1`).bind(code).first<Material>()) ?? null;
 }

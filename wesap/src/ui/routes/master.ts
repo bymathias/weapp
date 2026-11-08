@@ -1,12 +1,17 @@
 import type { Hono } from "hono";
 import type { Env } from "../../types";
-import { createCustomer, listCustomers } from "../../db/master";
-import { customersListPage, newCustomerPage } from "../pages/master";
+import { createCustomer, listCustomers, listMaterials, listVendors } from "../../db/master";
+import { customersListPage, materialsListPage, newCustomerPage } from "../pages/master";
 
 export function registerMasterUiRoutes(ui: Hono<Env>) {
   ui.get("/customers", async (c) => {
     const customers = await listCustomers(c.env.DB);
     return c.html(customersListPage(customers));
+  });
+
+  ui.get("/materials", async (c) => {
+    const [materials, vendors] = await Promise.all([listMaterials(c.env.DB), listVendors(c.env.DB)]);
+    return c.html(materialsListPage(materials, vendors));
   });
 
   ui.get("/customers/new", async (c) => {

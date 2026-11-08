@@ -1,7 +1,7 @@
 import { html, raw } from "hono/html";
 import { layout } from "../layout";
 import { filterBar } from "./shared";
-import type { Customer } from "../../types";
+import type { Customer, Material, Vendor } from "../../types";
 
 export function customersListPage(customers: Customer[]) {
   const body = customers
@@ -75,5 +75,41 @@ export function newCustomerPage(opts: { error?: string; values?: Record<string, 
         </div>
       </form>`,
     { loggedIn: true }
+  );
+}
+
+export function materialsListPage(materials: Material[], vendors: Vendor[]) {
+  const vendorName = new Map(vendors.map((v) => [v.id, v.name]));
+  const body = materials
+    .map(
+      (m) => html`<tr id="material-row-${m.material_code}" data-testid="material-row">
+        <td data-testid="material-code">${m.material_code}</td>
+        <td data-testid="material-vendor-sku">${m.vendor_sku}</td>
+        <td data-testid="material-description">${m.description}</td>
+        <td data-testid="material-vendor">${vendorName.get(m.vendor_id) ?? `#${m.vendor_id}`}</td>
+        <td data-testid="material-standard-price">€${m.standard_price.toFixed(2)}</td>
+        <td data-testid="material-stock-qty">${m.stock_qty}</td>
+      </tr>`
+    )
+    .join("");
+
+  return layout(
+    "Materials",
+    html`<div class="page-header">
+        <div>
+          <h1>Materials (${materials.length})</h1>
+          <p class="muted">Material master data. Vendor SKU is the key a WeCPQ quote line SKU maps to.</p>
+        </div>
+      </div>
+      ${filterBar("materials-table")}
+      <div class="panel">
+        <table id="materials-table" data-testid="materials-table">
+          <thead>
+            <tr><th>Material Code</th><th>Vendor SKU</th><th>Description</th><th>Vendor</th><th>Standard Price</th><th>Stock</th></tr>
+          </thead>
+          <tbody>${raw(body || `<tr><td colspan="6" class="muted">No materials.</td></tr>`)}</tbody>
+        </table>
+      </div>`,
+    { loggedIn: true, active: "materials" }
   );
 }
