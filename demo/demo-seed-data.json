@@ -3148,7 +3148,7 @@
         "file": "D-24_mixed-email.eml",
         "date": "2026-10-28T16:10:00Z",
         "from": {
-          "name": "WeCPQ Sales Operations",
+          "name": "WeDemo Sales Operations",
           "address": "sales-ops@wedemo.example"
         },
         "subject": "Fwd: customer POs (Meridian, Vertex, Onyx)",

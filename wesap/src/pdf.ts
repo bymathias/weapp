@@ -82,7 +82,7 @@ async function renderDocument(spec: DocSpec): Promise<Uint8Array> {
   draw("WeSAP", MARGIN, { size: 22, f: bold, color: BRAND });
   draw("Enterprise Resource Planning", MARGIN + 90, { size: 10, color: rgb(0.4, 0.4, 0.4) });
   y -= 16;
-  draw("WeSAP AG · Company Code 1000", MARGIN, { size: 9, color: rgb(0.45, 0.45, 0.45) });
+  draw("WeDemo Inc · Company Code 1000", MARGIN, { size: 9, color: rgb(0.45, 0.45, 0.45) });
   y -= 30;
   hline(MARGIN, PAGE_WIDTH - MARGIN, y, 1, 0.8);
   y -= 26;

@@ -31,7 +31,7 @@ const pos = data.demo_inputs.customer_pos;
 const posByNumber = new Map(pos.map((po) => [po.po_number, po]));
 
 // Supplier block: the PO is addressed to the company that issued the quote.
-const SUPPLIER = ["WeCPQ Inc.", "100 Market Street", "San Francisco, CA 94105", "United States"];
+const SUPPLIER = ["WeDemo Inc", "100 Market Street", "San Francisco, CA 94105", "United States"];
 const ACCENTS = [
   rgb(0.0, 0.42, 0.45),
   rgb(0.42, 0.2, 0.6),
