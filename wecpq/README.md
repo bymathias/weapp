@@ -252,10 +252,11 @@ security scheme.
 ## Seed data
 
 `seed.sql` creates 15 fictional IT-sector customers (`CUST-0001`…`CUST-0015`)
-and 25 quotes (`Q-2026-0001`…`Q-2026-0025`) spanning all four statuses,
+and 27 quotes (`Q-2026-0001`…`Q-2026-0027`) spanning all four statuses,
 including several Won quotes (to demo the lock), quotes with multiple
-line items, and the multi-PO demo quotes (Q-2026-0021…0024, including the
-expired Q-2026-0024), plus 45 catalog products: one per WeSAP material
+line items, and the Sent quotes the PO scenarios order against (the
+multi-PO quotes Q-2026-0021…0024, including the expired Q-2026-0024, and
+the N:N quotes Q-2026-0026 / 0027), plus 45 catalog products: one per WeSAP material
 (40) and 5 non-stocked SKUs (FortiCare support, Threat Prevention
 subscription, three professional-services SKUs). It is generated from
 `demo/demo-seed-data.json` (`npm run seed:gen`), which fails if a quote

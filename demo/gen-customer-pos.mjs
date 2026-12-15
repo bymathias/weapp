@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates the customer Purchase Order PDFs (demo/customer-pos/) from
 // demo-seed-data.json .demo_inputs. These are the documents a customer
-// sends back against a Won WeCPQ quote, the input the UiPath bot ingests,
+// sends back against a Sent WeCPQ quote, the input the UiPath bot ingests,
 // so they are styled as coming from each customer, not from WeCPQ/WeSAP.
 // Run: npm run po:gen
 //

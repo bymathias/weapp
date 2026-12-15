@@ -8,7 +8,7 @@ API-based automation.
 
 WeSAP is the twin of [WeCPQ](../wecpq/README.md) (a Configure-Price-Quote
 demo app) — same stack, same conventions — and the two are meant to be used
-together in a single demo, PO-driven: WeCPQ produces a Won quote, the
+together in a single demo, PO-driven: WeCPQ produces a Sent quote, the
 customer sends back their own Purchase Order referencing it, and a UiPath
 bot/agent reads both, matches the customer PO against the WeCPQ quote, and
 calls WeSAP's `POST /api/sales-orders` with the matched `customer_po_number`
@@ -244,7 +244,7 @@ PDF** buttons use it. Long codes/descriptions wrap and long documents
 paginate ("Page n of N" on every page) — no truncation, no omitted lines.
 
 Because WeSAP's customers use the same `ref_id`s as WeCPQ's, a UiPath bot
-reading a Won quote from WeCPQ can pass its `customer.ref_id` straight
+reading a quote from WeCPQ can pass its `customer.ref_id` straight
 through as `customer_ref` here. The PO-vs-quote match itself is out of scope
 for WeSAP — it belongs to the UiPath automation layer, which supplies the
 already-matched `customer_po_number` and `source_quote_ref`.
@@ -290,8 +290,10 @@ each with a `credit_limit`), 8 vendors (`VEND-0001`…), 40 materials
   ready to demo Release → Pay.
 - A **pre-blocked sales order** (`1000000005`, Solstice, €58,140 vs a
   €45,000 limit) ready to demo Release Credit or Reject directly.
-- Won WeCPQ quotes with no sales order yet, for the PO-driven bridge
-  scenarios (see the customer PO table in the root README).
+- Sent WeCPQ quotes with no sales order yet, for the PO-driven bridge
+  scenarios (see the customer PO table in the root README). The UiPath
+  robot sets a quote Won in WeCPQ once validated POs cover all its
+  quantities (`docs/CHANGES-quote-to-order.md`).
 - Clean happy-path documents through to `Paid` in both P2P and O2C, plus a
   couple of open documents (`4500000004`, `4500000006`) left untouched for
   walking the full cycle live.

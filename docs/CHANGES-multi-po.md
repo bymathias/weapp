@@ -2,8 +2,9 @@
 
 Input for updating `docs/WeCPQ-WeSAP-Demo-Scenarios-Guide.pdf`,
 `…-Manual-As-Is-Processes-and-Exceptions.pdf` and
-`…-Process-Automation-Playbook.pdf` (not generated from this repo). Source
-of truth for all figures: `demo/demo-seed-data.json`.
+`…-Process-Automation-Playbook.pdf` (now generated from `docs/src/`). Source
+of truth for all figures: `demo/demo-seed-data.json`. Superseded where they differ
+by `CHANGES-quote-to-order.md` (quote statuses, D-03/05/06/13/15/16, mailbox).
 
 ## 1. Changed figures in existing scenarios
 
@@ -84,7 +85,8 @@ order is created per **PO–quote pair**.
 ## 3. Demo catalogue D-01 to D-24
 
 One email per scenario in `demo/emails/` (`npm run emails:gen`), all to
-`orders@wedemo.example`; details, run order and mailbox import in
+`orders@wedemo.example` (since renamed `pointake@wedemo.example`, see
+`CHANGES-quote-to-order.md`); details, run order and mailbox import in
 `demo/emails/README.md`. New in the dataset for D-13: **Q-2026-0025**
 (Northwind Technologies, CUST-0011, Check Point, Won, no SO: 8 ×
 CP-QS1590 @ €1,146.60 + 150 × CP-HARM-EMAIL @ €30.42 = €13,735.80, Net 45,
