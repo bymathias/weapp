@@ -59,7 +59,7 @@ export async function generateQuotePdf(quote: QuoteWithItems, customer: Customer
   draw("WeCPQ", MARGIN, { size: 22, f: bold, color: BRAND });
   draw("Configure · Price · Quote", MARGIN + 90, { size: 10, color: rgb(0.4, 0.4, 0.4) });
   y -= 16;
-  draw("WeCPQ Inc. · 100 Market Street · San Francisco, CA", MARGIN, { size: 9, color: rgb(0.45, 0.45, 0.45) });
+  draw("WeDemo Inc · 100 Market Street · San Francisco, CA", MARGIN, { size: 9, color: rgb(0.45, 0.45, 0.45) });
   y -= 30;
   hline(MARGIN, PAGE_WIDTH - MARGIN, y, 1, 0.8);
   y -= 26;

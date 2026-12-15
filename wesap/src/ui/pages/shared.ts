@@ -220,7 +220,7 @@ export function launchpadPage(worklistCount: number) {
     html`<div class="page-header">
         <div>
           <h1>WeSAP</h1>
-          <p class="muted">Company Code 1000 · WeSAP AG</p>
+          <p class="muted">Company Code 1000 · WeDemo Inc</p>
         </div>
       </div>
       <div id="launchpad-tiles" data-testid="launchpad-tiles">${raw(groupsHtml)}</div>`,

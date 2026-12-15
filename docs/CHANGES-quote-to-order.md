@@ -27,7 +27,7 @@ data, emails and guides to match it. All figures come from
 
 ### POIntake mailbox
 
-Customer POs are sent to **`pointake@wedemo.example`** (display name "WeCPQ
+Customer POs are sent to **`pointake@wedemo.example`** (display name "WeDemo
 POIntake"). It replaces `orders@wedemo.example`.
 
 ### Accepted PO formats
@@ -135,7 +135,7 @@ quote that the D-13 line matching has to rule out. WeCPQ now has 27 quotes:
 | D-16 | Expired → **human escalation**, not an agent. Handler **People** |
 | D-22 | After A + B the quote is Won and fully covered, so C is all excess |
 | D-25 | **New**: N:N, see above |
-| All emails | To `WeCPQ POIntake <pointake@wedemo.example>` |
+| All emails | To `WeDemo POIntake <pointake@wedemo.example>` |
 
 ## 4. API, selectors, schema
 

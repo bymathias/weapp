@@ -30,8 +30,8 @@ const vendorsByRef = new Map(data.vendors.map((v) => [v.ref_id, v]));
 const posByNumber = new Map(data.demo_inputs.customer_pos.map((po) => [po.po_number, po]));
 const scenariosById = new Map(data.demo_scenarios.map((s) => [s.id, s]));
 
-const TO = { name: "WeCPQ POIntake", address: "pointake@wedemo.example" };
-const COMPANY = ["WeCPQ Inc.", "100 Market Street", "San Francisco, CA 94105", "United States"];
+const TO = { name: "WeDemo POIntake", address: "pointake@wedemo.example" };
+const COMPANY = ["WeDemo Inc", "100 Market Street", "San Francisco, CA 94105", "United States"];
 const CRLF = "\r\n";
 
 const money = (n) => `€${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
