@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates the demo emails (demo/emails/D-xx_<name>.eml + README.md) from
 // demo-seed-data.json .demo_inputs.emails: the messages that land in the
-// orders mailbox the UiPath flow watches, one per demo scenario.
+// POIntake mailbox the UiPath flow watches, one per demo scenario.
 // Run: npm run emails:gen (after npm run po:gen, whose PDFs are attached)
 //
 // .demo_inputs.emails[]:
@@ -30,7 +30,7 @@ const vendorsByRef = new Map(data.vendors.map((v) => [v.ref_id, v]));
 const posByNumber = new Map(data.demo_inputs.customer_pos.map((po) => [po.po_number, po]));
 const scenariosById = new Map(data.demo_scenarios.map((s) => [s.id, s]));
 
-const TO = { name: "WeCPQ Orders", address: "orders@wedemo.example" };
+const TO = { name: "WeCPQ POIntake", address: "pointake@wedemo.example" };
 const COMPANY = ["WeCPQ Inc.", "100 Market Street", "San Francisco, CA 94105", "United States"];
 const CRLF = "\r\n";
 
@@ -447,7 +447,10 @@ Every message is addressed to \`${TO.address}\`, has fixed \`Date\` and
 ID. Senders use fictional \`.example\` domains; all documents are fictional.
 
 Run \`npm run reset\` before a demo run so the seeded quotes and orders match
-the expected outcomes below.
+the expected outcomes below. The PO scenarios start from **Sent** quotes; the
+robot sets a quote **Won** only once validated POs cover all its quantities.
+Accepted PO formats are PDF, JPG and PNG. Agents never send email: they draft
+or route, a person approves and the workflow sends.
 
 | ID | File | Attachments | Expected outcome | Handler |
 | --- | --- | --- | --- | --- |
@@ -458,7 +461,8 @@ ${table}
 - **D-17 after D-10**: the duplicate only returns 409 once D-10's sales order exists.
 - **D-22 after D-20** (at least PO A): the over-order is measured against what is already ordered.
 - **D-21 any time**: before D-20 it creates the two sales orders; after D-20 both calls return 409 duplicate.
-- **D-06 and D-24** reuse POs from D-10 / D-11 / D-23: run them on a fresh reset, or expect 409 duplicate for the pairs already ordered.
+- **D-24** reuses the D-10 / D-11 / D-23 POs: run it on a fresh reset, or expect 409 duplicate for the pairs already ordered.
+- **D-25 any time**: its quotes and POs are used by no other scenario.
 
 ## Getting the files into the demo mailbox
 

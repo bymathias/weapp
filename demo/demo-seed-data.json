@@ -2,7 +2,7 @@
   "meta": {
     "description": "Canonical shared demo dataset for WeCPQ + WeSAP, rebuilt from the REAL exported schemas & catalogs. Single source of truth; each app seeds its slice. Fixed IDs/numbers => identical, repeatable, mutually-consistent demo state on every reset. Engineered for match / mismatch / blocked demos.",
     "customers": 15,
-    "quotes": 25,
+    "quotes": 27,
     "sales_orders": 6,
     "purchase_orders": 6,
     "supplier_invoices": 4,
@@ -975,7 +975,7 @@
         "ref": "Q-2026-0005",
         "customer_id": 3,
         "vendor": "Palo Alto Networks",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 10,
         "subtotal": 14500,
         "total_amount": 15950.0,
@@ -1031,7 +1031,7 @@
         "ref": "Q-2026-0009",
         "customer_id": 5,
         "vendor": "CrowdStrike",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 18,
         "subtotal": 8950,
         "total_amount": 10561.0,
@@ -1115,7 +1115,7 @@
         "ref": "Q-2026-0015",
         "customer_id": 9,
         "vendor": "Palo Alto Networks",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 16,
         "subtotal": 62700,
         "total_amount": 72732.0,
@@ -1129,7 +1129,7 @@
         "ref": "Q-2026-0016",
         "customer_id": 10,
         "vendor": "Zscaler",
-        "status": "Sent",
+        "status": "Draft",
         "margin_pct": 15,
         "subtotal": 12600,
         "total_amount": 14490.0,
@@ -1199,7 +1199,7 @@
         "ref": "Q-2026-0021",
         "customer_id": 14,
         "vendor": "Fortinet",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 14,
         "subtotal": 23500.0,
         "total_amount": 26790.0,
@@ -1213,7 +1213,7 @@
         "ref": "Q-2026-0022",
         "customer_id": 14,
         "vendor": "Microsoft",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 12,
         "subtotal": 7920.0,
         "total_amount": 8870.4,
@@ -1227,7 +1227,7 @@
         "ref": "Q-2026-0023",
         "customer_id": 15,
         "vendor": "CrowdStrike",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 15,
         "subtotal": 14800.0,
         "total_amount": 17020.0,
@@ -1241,7 +1241,7 @@
         "ref": "Q-2026-0024",
         "customer_id": 13,
         "vendor": "Veeam",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 18,
         "subtotal": 3720.0,
         "total_amount": 4389.6,
@@ -1255,7 +1255,7 @@
         "ref": "Q-2026-0025",
         "customer_id": 11,
         "vendor": "Check Point",
-        "status": "Won",
+        "status": "Sent",
         "margin_pct": 17,
         "subtotal": 11740.0,
         "total_amount": 13735.8,
@@ -1263,6 +1263,34 @@
         "valid_until": "2027-06-30",
         "payment_terms": "Net 45",
         "created_at": "2026-10-23 09:00:00"
+      },
+      {
+        "id": 26,
+        "ref": "Q-2026-0026",
+        "customer_id": 12,
+        "vendor": "Fortinet",
+        "status": "Sent",
+        "margin_pct": 15,
+        "subtotal": 13600,
+        "total_amount": 15640.0,
+        "currency": "EUR",
+        "valid_until": "2027-06-30",
+        "payment_terms": "Net 30",
+        "created_at": "2026-10-26 09:00:00"
+      },
+      {
+        "id": 27,
+        "ref": "Q-2026-0027",
+        "customer_id": 12,
+        "vendor": "Zscaler",
+        "status": "Sent",
+        "margin_pct": 15,
+        "subtotal": 8000,
+        "total_amount": 9200.0,
+        "currency": "EUR",
+        "valid_until": "2027-06-30",
+        "payment_terms": "Net 30",
+        "created_at": "2026-10-27 09:00:00"
       }
     ],
     "quote_items": [
@@ -1634,6 +1662,42 @@
         "quantity": 150,
         "unit_price": 26,
         "line_total": 3900.0
+      },
+      {
+        "id": 42,
+        "quote_id": 26,
+        "sku": "FG-100F",
+        "description": "FortiGate 100F Firewall Appliance",
+        "quantity": 4,
+        "unit_price": 1850,
+        "line_total": 7400
+      },
+      {
+        "id": 43,
+        "quote_id": 26,
+        "sku": "FS-448E-FPOE",
+        "description": "FortiSwitch 448E-FPOE",
+        "quantity": 2,
+        "unit_price": 3100,
+        "line_total": 6200
+      },
+      {
+        "id": 44,
+        "quote_id": 27,
+        "sku": "ZIA-BIZ-ANN",
+        "description": "Zscaler Internet Access Business (per user, annual)",
+        "quantity": 100,
+        "unit_price": 42,
+        "line_total": 4200
+      },
+      {
+        "id": 45,
+        "quote_id": 27,
+        "sku": "ZPA-BIZ-ANN",
+        "description": "Zscaler Private Access Business (per user, annual)",
+        "quantity": 100,
+        "unit_price": 38,
+        "line_total": 3800
       }
     ]
   },
@@ -2259,7 +2323,7 @@
           "Germany"
         ],
         "payment_terms": "Net 30",
-        "note": "D-10 CLEAN MATCH \u2014 prices (the quote's customer prices) & quantities equal the quote, total 15,950; all product lines map to WeSAP materials, services stay as text. Bot creates the Sales Order straight through.",
+        "note": "D-10 CLEAN MATCH \u2014 prices (the quote's customer prices) & quantities equal the quote, total 15,950; all product lines map to WeSAP materials, services stay as text. Bot creates the Sales Order straight through; the PO fully covers the Sent quote, so the robot sets it Won.",
         "lines": [
           {
             "desc": "PA-440 Next-Gen Firewall",
@@ -2382,7 +2446,7 @@
           "Netherlands"
         ],
         "payment_terms": "Net 30",
-        "note": "D-20 SPLIT ORDER 2/2, CLEAN \u2014 remaining 80 + 40 on Q-2026-0023; with PO A the quantities sum exactly to the quote (200 / 100, 17,020 in total, within Beacon's 50,000 limit). Bot creates a second SO; ordered-quantities = quoted quantities. Robot.",
+        "note": "D-20 SPLIT ORDER 2/2, CLEAN \u2014 remaining 80 + 40 on Q-2026-0023; with PO A the quantities sum exactly to the quote (200 / 100, 17,020 in total, within Beacon's 50,000 limit). Bot creates a second SO; ordered-quantities = quoted quantities, so the quote is fully covered and the robot sets it Won. Robot.",
         "lines": [
           {
             "desc": "CrowdStrike Falcon Prevent (per endpoint)",
@@ -2494,7 +2558,7 @@
           "United Kingdom"
         ],
         "payment_terms": "Net 30",
-        "note": "D-16 EXPIRED QUOTE \u2014 prices & quantities match Q-2026-0024, but the quote was valid until 2026-07-15 and the PO is dated 2026-10-28. Agent flags the expired quote -> People (re-quote or approve the old prices). No SO until then.",
+        "note": "D-16 EXPIRED QUOTE \u2014 prices & quantities match Q-2026-0024, but the quote was valid until 2026-07-15 and the PO is dated 2026-10-28. The robot detects the expired quote -> human escalation (re-quote or approve the old prices). No SO until then.",
         "lines": [
           {
             "desc": "Veeam Backup for Microsoft 365 (per user)",
@@ -2524,7 +2588,7 @@
           "Poland"
         ],
         "payment_terms": "Net 45",
-        "note": "D-13 MISSING QUOTE REFERENCE \u2014 no quote number anywhere on the PO (header, lines, terms, file name). Prices & quantities equal the customer prices of Northwind's only open Won quote (Check Point, 13,735.80, within the 45,000 limit). Agent searches the customer's Won quotes without a sales order, finds the single match and the Sales Order is created; People confirm only if the match is ambiguous.",
+        "note": "D-13 MISSING QUOTE REFERENCE \u2014 no quote number anywhere on the PO (header, lines, terms, file name). Prices & quantities equal the customer prices of Q-2026-0025 (Check Point, 13,735.80, within the 45,000 limit). Northwind has two Sent quotes (Q-2026-0020 is Check Point Harmony Endpoint); the robot matches the PO lines deterministically against the customer's Sent quotes, only Q-2026-0025 matches, and the Sales Order is created. More than one matching quote -> human escalation.",
         "lines": [
           {
             "desc": "Check Point Quantum Spark 1590 Appliance",
@@ -2586,13 +2650,113 @@
           "Italy"
         ],
         "payment_terms": "Net 60",
-        "note": "D-15 QUOTE NOT WON \u2014 prices & quantities equal Q-2026-0016's customer prices (14,490), but the quote's status is Sent, not Won. Agent flags the status -> People (the account owner confirms the win and marks the quote Won; only then is the SO created). No SO until then.",
+        "note": "D-15 QUOTE NOT SENT \u2014 prices & quantities equal Q-2026-0016's customer prices (14,490), but the quote is still Draft: it was never sent to the customer. Robot detects the status -> human escalation (the account owner checks the quote and sends it; the PO is then reprocessed). No SO until then.",
         "lines": [
           {
             "desc": "Zscaler Internet Access Business (per user, annual)",
             "sku": "ZIA-BIZ-ANN",
             "qty": 300,
             "unit_price": 48.3
+          }
+        ]
+      },
+      {
+        "file": "PO_Silverline_Q-2026-0026+0027_A.pdf",
+        "po_number": "SLC-PO-2026-0311",
+        "date": "2026-11-04",
+        "customer": "CUST-0012",
+        "quote_refs": [
+          "Q-2026-0026",
+          "Q-2026-0027"
+        ],
+        "buyer": "In\u00eas Carvalho",
+        "email": "compras@silverline-cloud.example",
+        "address": [
+          "Silverline Cloud Co, Lda.",
+          "Avenida da Liberdade 180",
+          "1250-146 Lisboa",
+          "Portugal"
+        ],
+        "payment_terms": "Net 30",
+        "note": "D-25 N:N 1/2, CLEAN \u2014 first of two POs, each covering part of both Q-2026-0026 (Fortinet, 15,640) and Q-2026-0027 (Zscaler, 9,200); every line carries its quote ref, customer prices. Bot creates two SOs (SLC-PO-2026-0311 + each quote). Neither quote is fully covered yet, so both stay Sent. Robot.",
+        "lines": [
+          {
+            "desc": "FortiGate 100F Firewall Appliance",
+            "sku": "FG-100F",
+            "qty": 2,
+            "unit_price": 2127.5,
+            "quote_ref": "Q-2026-0026"
+          },
+          {
+            "desc": "FortiSwitch 448E-FPOE",
+            "sku": "FS-448E-FPOE",
+            "qty": 1,
+            "unit_price": 3565.0,
+            "quote_ref": "Q-2026-0026"
+          },
+          {
+            "desc": "Zscaler Internet Access Business (per user, annual)",
+            "sku": "ZIA-BIZ-ANN",
+            "qty": 60,
+            "unit_price": 48.3,
+            "quote_ref": "Q-2026-0027"
+          },
+          {
+            "desc": "Zscaler Private Access Business (per user, annual)",
+            "sku": "ZPA-BIZ-ANN",
+            "qty": 40,
+            "unit_price": 43.7,
+            "quote_ref": "Q-2026-0027"
+          }
+        ]
+      },
+      {
+        "file": "PO_Silverline_Q-2026-0026+0027_B.pdf",
+        "po_number": "SLC-PO-2026-0312",
+        "date": "2026-11-04",
+        "customer": "CUST-0012",
+        "quote_refs": [
+          "Q-2026-0026",
+          "Q-2026-0027"
+        ],
+        "buyer": "In\u00eas Carvalho",
+        "email": "compras@silverline-cloud.example",
+        "address": [
+          "Silverline Cloud Co, Lda.",
+          "Avenida da Liberdade 180",
+          "1250-146 Lisboa",
+          "Portugal"
+        ],
+        "payment_terms": "Net 30",
+        "note": "D-25 N:N 2/2, CLEAN \u2014 the remaining quantities of Q-2026-0026 and Q-2026-0027; with PO A the lines sum exactly to both quotes (24,840 in total, within Silverline's 70,000 limit). Bot creates two more SOs (four in all); both quotes are now fully covered and the robot sets them Won at the OrderToCash handoff. Robot.",
+        "lines": [
+          {
+            "desc": "FortiGate 100F Firewall Appliance",
+            "sku": "FG-100F",
+            "qty": 2,
+            "unit_price": 2127.5,
+            "quote_ref": "Q-2026-0026"
+          },
+          {
+            "desc": "FortiSwitch 448E-FPOE",
+            "sku": "FS-448E-FPOE",
+            "qty": 1,
+            "unit_price": 3565.0,
+            "quote_ref": "Q-2026-0026"
+          },
+          {
+            "desc": "Zscaler Internet Access Business (per user, annual)",
+            "sku": "ZIA-BIZ-ANN",
+            "qty": 40,
+            "unit_price": 48.3,
+            "quote_ref": "Q-2026-0027"
+          },
+          {
+            "desc": "Zscaler Private Access Business (per user, annual)",
+            "sku": "ZPA-BIZ-ANN",
+            "qty": 60,
+            "unit_price": 43.7,
+            "quote_ref": "Q-2026-0027"
           }
         ]
       }
@@ -2665,7 +2829,7 @@
             ]
           }
         ],
-        "expected": "Not a customer PO: a supplier invoice sent to the orders mailbox. Routed to Accounts Payable (P2P). No SO.",
+        "expected": "Not a customer PO: a supplier invoice sent to the POIntake mailbox. Routed to Accounts Payable (P2P). No SO.",
         "handler": "Agent -> People"
       },
       {
@@ -2683,7 +2847,7 @@
           "Cheers,\nLiam O'Connor\nProcurement, Harbor Networks"
         ],
         "attachments": [],
-        "expected": "Not a PO: an order-status question. Agent looks up SO 1000000004 in WeSAP (Open, no delivery yet) and drafts a reply for the account owner (Frank Lopez). No SO.",
+        "expected": "Not a PO: an order-status question. The Email Triage agent looks up SO 1000000004 in WeSAP (Open, no delivery yet) and drafts a reply; the account owner (Frank Lopez) approves or edits it and the workflow sends it. The agent sends nothing. No SO.",
         "handler": "Agent -> People"
       },
       {
@@ -2725,8 +2889,8 @@
           "Best regards,\nLena Hoffmann\nProcurement, Meridian IT Group"
         ],
         "attachments": [],
-        "expected": "The PO is mentioned but not attached. Agent replies asking for the PO document. No SO.",
-        "handler": "Agent"
+        "expected": "The PO is mentioned but not attached. The Email Triage agent drafts a reply asking for the PO document; a person approves it and the workflow sends it. The agent sends nothing. No SO.",
+        "handler": "Agent -> People"
       },
       {
         "id": "D-06",
@@ -2748,8 +2912,8 @@
             "po_number": "MIG-PO-2026-0457"
           }
         ],
-        "expected": "Same PO as D-10, as .docx. If the intake reads .docx: same outcome as D-10 (SO created); otherwise People. Uses the same PO + quote pair as D-10 / D-17, so run it instead of D-10, or expect 409 duplicate.",
-        "handler": "Robot (or People if .docx is not supported)"
+        "expected": "Same PO as D-10, as .docx. Accepted PO formats are PDF, JPG and PNG, so the .docx is an invalid PO format -> human escalation (ask the sender for a PDF). No SO. Uses the same PO + quote pair as D-10 / D-17: if the PDF is then processed after D-10, expect 409 duplicate.",
+        "handler": "People"
       },
       {
         "id": "D-07",
@@ -2859,7 +3023,7 @@
       },
       {
         "id": "D-15",
-        "file": "D-15_quote-not-won.eml",
+        "file": "D-15_quote-not-sent.eml",
         "date": "2026-11-02T10:05:00Z",
         "subject": "Ordine BHA-PO-2026-0218 - Q-2026-0016",
         "body": [
@@ -3004,6 +3168,25 @@
           "customer-pos/PO_Vertex_Q-2026-0009.pdf",
           "customer-pos/PO_Onyx_Q-2026-0021+0022.pdf"
         ]
+      },
+      {
+        "id": "D-25",
+        "file": "D-25_n-pos-n-quotes.eml",
+        "date": "2026-11-04T09:30:00Z",
+        "subject": "Purchase orders SLC-PO-2026-0311 and SLC-PO-2026-0312 (Q-2026-0026, Q-2026-0027)",
+        "body": [
+          "Ol\u00e1,",
+          "We are ordering quotations Q-2026-0026 and Q-2026-0027 in two phases across our Lisbon and Porto sites: attached are POs SLC-PO-2026-0311 and SLC-PO-2026-0312. Each PO covers part of both quotations; the quote reference is on every line.",
+          "Com os melhores cumprimentos,\nIn\u00eas Carvalho\nCompras, Silverline Cloud Co"
+        ],
+        "po_numbers": [
+          "SLC-PO-2026-0311",
+          "SLC-PO-2026-0312"
+        ],
+        "attachments": [
+          "customer-pos/PO_Silverline_Q-2026-0026+0027_A.pdf",
+          "customer-pos/PO_Silverline_Q-2026-0026+0027_B.pdf"
+        ]
       }
     ]
   },
@@ -3017,7 +3200,7 @@
         "MIG-PO-2026-0457",
         "PO_Meridian_Q-2026-0005.pdf"
       ],
-      "description": "MATCH (live bridge, clean): Q-2026-0005 Meridian is Won with NO sales order -> bot creates it live; customer PO PO_Meridian matches the quote's customer prices exactly (15,950)."
+      "description": "MATCH (live bridge, clean): Q-2026-0005 Meridian is Sent with NO sales order -> bot creates the SO live; customer PO PO_Meridian matches the quote's customer prices exactly (15,950), the quote is fully covered and the robot sets it Won."
     },
     {
       "id": "D-11",
@@ -3028,7 +3211,7 @@
         "VSL-PO-71208",
         "PO_Vertex_Q-2026-0009.pdf"
       ],
-      "description": "MISMATCH (agent): Q-2026-0009 Vertex is Won, no order; customer PO has a price mismatch (Falcon Complete 110 vs 100.30 customer price) and an unmatched line (FortiCare) -> agent flags, human confirms."
+      "description": "MISMATCH (PO Dispute agent): Q-2026-0009 Vertex is Sent, no order; customer PO has a price mismatch (Falcon Complete 110 vs 100.30 customer price, +9.7%, over the 2% price tolerance) and an unmatched line (FortiCare) -> agent flags and drafts, a person decides. Quote stays Sent."
     },
     {
       "id": "D-12",
@@ -3039,18 +3222,18 @@
         "ICP-2026-PO-0311",
         "PO_Ironclad_Q-2026-0015.pdf"
       ],
-      "description": "MISMATCH + CREDIT BLOCK: Q-2026-0015 Ironclad Won, no order; customer PO qty mismatch (30 vs 28), and the order value (72,732 as quoted, 77,604 as ordered) exceeds the 40,000 credit limit -> Blocked (Credit)."
+      "description": "MISMATCH + CREDIT BLOCK: Q-2026-0015 Ironclad Sent, no order; customer PO qty mismatch (30 vs 28, quantity tolerance 0), and the order value (72,732 as quoted, 77,604 as ordered) exceeds the 40,000 credit limit -> Blocked (Credit)."
     },
     {
       "id": "D-13",
       "type": "MISSING QUOTE REFERENCE",
-      "handler": "Agent",
+      "handler": "Robot",
       "trigger": [
         "Q-2026-0025",
         "NWT-PO-2026-0884",
         "PO_Northwind_no-quote-ref.pdf"
       ],
-      "description": "MISSING QUOTE REFERENCE (Agent): PO NWT-PO-2026-0884 from Northwind carries no quote number; Q-2026-0025 (Check Point, 13,735.80) is Northwind's only Won quote without a sales order and its customer prices & quantities equal the PO -> agent finds it by customer, SO created for NWT-PO-2026-0884 + Q-2026-0025 (within the 45,000 limit)."
+      "description": "MISSING QUOTE REFERENCE (Robot): PO NWT-PO-2026-0884 from Northwind carries no quote number; Northwind has two Sent quotes without a sales order (Q-2026-0020, Q-2026-0025) and the robot's deterministic line matching finds that only Q-2026-0025 (Check Point, 13,735.80) has the PO's SKUs, customer prices & quantities -> SO created for NWT-PO-2026-0884 + Q-2026-0025 (within the 45,000 limit), quote set Won. More than one matching quote -> human escalation."
     },
     {
       "id": "D-14",
@@ -3065,25 +3248,25 @@
     },
     {
       "id": "D-15",
-      "type": "QUOTE NOT WON",
-      "handler": "Agent -> People",
+      "type": "QUOTE NOT SENT",
+      "handler": "People",
       "trigger": [
         "Q-2026-0016",
         "BHA-PO-2026-0218",
         "PO_BlueHarbor_Q-2026-0016.pdf"
       ],
-      "description": "QUOTE NOT WON (Agent -> People): PO BHA-PO-2026-0218 from Blue Harbor matches Q-2026-0016's customer prices & quantities (14,490), but the quote is Sent, not Won -> agent flags the status, the account owner confirms and marks it Won before any SO is created."
+      "description": "QUOTE NOT SENT (People): PO BHA-PO-2026-0218 from Blue Harbor matches Q-2026-0016's customer prices & quantities (14,490), but the quote is Draft: it was never sent -> human escalation; the account owner checks and sends the quote, then the PO is reprocessed. No SO until then."
     },
     {
       "id": "D-16",
       "type": "EXPIRED QUOTE",
-      "handler": "Agent -> People",
+      "handler": "People",
       "trigger": [
         "Q-2026-0024",
         "KD-PO-5523",
         "PO_Kestrel_Q-2026-0024.pdf"
       ],
-      "description": "EXPIRED QUOTE (Agent -> People): Q-2026-0024 Kestrel Won, valid until 2026-07-15, no order; PO_Kestrel_Q-2026-0024 (KD-PO-5523, 2026-10-28) matches prices/qty but the quote has expired."
+      "description": "EXPIRED QUOTE (People): Q-2026-0024 Kestrel Sent, valid until 2026-07-15, no order; PO_Kestrel_Q-2026-0024 (KD-PO-5523, 2026-10-28) matches prices/qty but the quote has expired -> human escalation (re-quote or approve the old prices), no agent. No SO until then."
     },
     {
       "id": "D-17",
@@ -3107,7 +3290,7 @@
         "PO_Beacon_Q-2026-0023_A.pdf",
         "PO_Beacon_Q-2026-0023_B.pdf"
       ],
-      "description": "SPLIT ORDER (clean, Robot): Q-2026-0023 Beacon Won, no order; PO_Beacon_Q-2026-0023_A (BSG-PO-2026-1041) + _B (BSG-PO-2026-1042) sum exactly to the quote (200 / 100) -> one SO per PO-quote pair, ordered-quantities = quoted."
+      "description": "SPLIT ORDER (clean, Robot): Q-2026-0023 Beacon Sent, no order; PO_Beacon_Q-2026-0023_A (BSG-PO-2026-1041) + _B (BSG-PO-2026-1042) sum exactly to the quote (200 / 100) -> one SO per PO-quote pair, ordered-quantities = quoted. The quote stays Sent after A and is set Won once B covers it."
     },
     {
       "id": "D-21",
@@ -3130,7 +3313,7 @@
         "BSG-PO-2026-1057",
         "PO_Beacon_Q-2026-0023_C.pdf"
       ],
-      "description": "SPLIT ORDER (over-ordered, Agent -> People): PO_Beacon_Q-2026-0023_C (BSG-PO-2026-1057) on Q-2026-0023 -> A + C = 220 / 110 vs 200 / 100 quoted; agent flags from GET /api/sales-orders/ordered-quantities."
+      "description": "SPLIT ORDER (over-ordered, Agent -> People): PO_Beacon_Q-2026-0023_C (BSG-PO-2026-1057) on Q-2026-0023 -> A + C = 220 / 110 vs 200 / 100 quoted (over the quantity tolerance of 0); agent flags from GET /api/sales-orders/ordered-quantities. After A + B the quote is already Won and fully covered, so C is all excess."
     },
     {
       "id": "D-23",
@@ -3142,7 +3325,7 @@
         "ONX-PO-2026-0193",
         "PO_Onyx_Q-2026-0021+0022.pdf"
       ],
-      "description": "1 PO -> 2 QUOTES (clean, Robot): Q-2026-0021 (Fortinet) + Q-2026-0022 (Microsoft) Onyx Won, no orders; PO_Onyx_Q-2026-0021+0022 (ONX-PO-2026-0193) carries a quote ref per line -> two SOs, 35,660.40 within the 85,000 limit."
+      "description": "1 PO -> 2 QUOTES (clean, Robot): Q-2026-0021 (Fortinet) + Q-2026-0022 (Microsoft) Onyx Sent, no orders; PO_Onyx_Q-2026-0021+0022 (ONX-PO-2026-0193) carries a quote ref per line -> two SOs, 35,660.40 within the 85,000 limit; both quotes fully covered and set Won."
     },
     {
       "id": "D-24",
@@ -3161,6 +3344,20 @@
         "PO_Onyx_Q-2026-0021+0022.pdf"
       ],
       "description": "MIXED EMAIL (Robot + Agent -> People): one email carries the D-10, D-11 and D-23 POs; each is handled on its own -> D-10 and D-23 straight through (three SOs), D-11 to the agent and People. On a fresh reset; if D-10 / D-23 were already processed their calls return 409 duplicate."
+    },
+    {
+      "id": "D-25",
+      "type": "N POs, N QUOTES",
+      "handler": "Robot",
+      "trigger": [
+        "Q-2026-0026",
+        "Q-2026-0027",
+        "SLC-PO-2026-0311",
+        "SLC-PO-2026-0312",
+        "PO_Silverline_Q-2026-0026+0027_A.pdf",
+        "PO_Silverline_Q-2026-0026+0027_B.pdf"
+      ],
+      "description": "N POs -> N QUOTES (clean, Robot): Q-2026-0026 (Fortinet, 15,640) + Q-2026-0027 (Zscaler, 9,200) Silverline Sent, no orders; PO_Silverline_Q-2026-0026+0027_A (SLC-PO-2026-0311) and _B (SLC-PO-2026-0312) each cover part of both quotes, with a quote ref per line -> four SOs, one per PO-quote pair (24,840 within the 70,000 limit). After A both quotes stay Sent; after B both are fully covered and set Won."
     },
     {
       "id": "B-01",

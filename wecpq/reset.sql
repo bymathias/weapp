@@ -46,27 +46,29 @@ INSERT INTO quotes (id, ref, customer_id, vendor, status, margin_pct, subtotal, 
   (2, 'Q-2026-0002', 1, 'Cisco', 'Draft', 20, 12600, 15120, 'EUR', '2027-06-30', 'Net 30', '2026-09-03 09:00:00'),
   (3, 'Q-2026-0003', 2, 'Microsoft', 'Won', 12, 3450, 3864, 'EUR', '2027-06-30', 'Net 30', '2026-09-04 09:00:00'),
   (4, 'Q-2026-0004', 2, 'Zscaler', 'Sent', 15, 12000, 13800, 'EUR', '2027-06-30', 'Net 30', '2026-09-05 09:00:00'),
-  (5, 'Q-2026-0005', 3, 'Palo Alto Networks', 'Won', 10, 14500, 15950, 'EUR', '2027-06-30', 'Net 30', '2026-09-07 09:00:00'),
+  (5, 'Q-2026-0005', 3, 'Palo Alto Networks', 'Sent', 10, 14500, 15950, 'EUR', '2027-06-30', 'Net 30', '2026-09-07 09:00:00'),
   (6, 'Q-2026-0006', 3, 'Veeam', 'Draft', 25, 6900, 8625, 'EUR', '2027-06-30', 'Net 30', '2026-09-09 09:00:00'),
   (7, 'Q-2026-0007', 4, 'Zscaler', 'Won', 15, 16000, 18400, 'EUR', '2027-06-30', 'Net 45', '2026-09-10 09:00:00'),
   (8, 'Q-2026-0008', 4, 'Check Point', 'Lost', 20, 4900, 5880, 'EUR', '2027-06-30', 'Net 45', '2026-09-11 09:00:00'),
-  (9, 'Q-2026-0009', 5, 'CrowdStrike', 'Won', 18, 8950, 10561, 'EUR', '2027-06-30', 'Net 45', '2026-09-13 09:00:00'),
+  (9, 'Q-2026-0009', 5, 'CrowdStrike', 'Sent', 18, 8950, 10561, 'EUR', '2027-06-30', 'Net 45', '2026-09-13 09:00:00'),
   (10, 'Q-2026-0010', 5, 'Microsoft', 'Draft', 30, 1710, 2223, 'EUR', '2027-06-30', 'Net 45', '2026-09-15 09:00:00'),
   (11, 'Q-2026-0011', 6, 'CrowdStrike', 'Won', 15, 13000, 14950, 'EUR', '2027-06-30', 'Net 60', '2026-09-16 09:00:00'),
   (12, 'Q-2026-0012', 6, 'Cisco', 'Sent', 18, 6600, 7788, 'EUR', '2027-06-30', 'Net 60', '2026-09-17 09:00:00'),
   (13, 'Q-2026-0013', 7, 'Veeam', 'Won', 14, 51000, 58140, 'EUR', '2027-06-30', 'Net 30', '2026-09-19 09:00:00'),
   (14, 'Q-2026-0014', 8, 'Check Point', 'Sent', 20, 5880, 7056, 'EUR', '2027-06-30', 'Net 30', '2026-09-21 09:00:00'),
-  (15, 'Q-2026-0015', 9, 'Palo Alto Networks', 'Won', 16, 62700, 72732, 'EUR', '2027-06-30', 'Net 30', '2026-09-22 09:00:00'),
-  (16, 'Q-2026-0016', 10, 'Zscaler', 'Sent', 15, 12600, 14490, 'EUR', '2027-06-30', 'Net 60', '2026-09-23 09:00:00'),
+  (15, 'Q-2026-0015', 9, 'Palo Alto Networks', 'Sent', 16, 62700, 72732, 'EUR', '2027-06-30', 'Net 30', '2026-09-22 09:00:00'),
+  (16, 'Q-2026-0016', 10, 'Zscaler', 'Draft', 15, 12600, 14490, 'EUR', '2027-06-30', 'Net 60', '2026-09-23 09:00:00'),
   (17, 'Q-2026-0017', 12, 'Fortinet', 'Won', 12, 10750, 12040, 'EUR', '2027-06-30', 'Net 30', '2026-09-25 09:00:00'),
   (18, 'Q-2026-0018', 14, 'Cisco', 'Draft', 18, 20100, 23718, 'EUR', '2027-06-30', 'Net 45', '2026-09-27 09:00:00'),
   (19, 'Q-2026-0019', 13, 'Microsoft', 'Lost', 16, 5130, 5950.8, 'EUR', '2027-06-30', 'Net 30', '2026-09-28 09:00:00'),
   (20, 'Q-2026-0020', 11, 'Check Point', 'Sent', 17, 6600, 7722, 'EUR', '2027-06-30', 'Net 45', '2026-09-29 09:00:00'),
-  (21, 'Q-2026-0021', 14, 'Fortinet', 'Won', 14, 23500, 26790, 'EUR', '2027-06-30', 'Net 45', '2026-10-19 09:00:00'),
-  (22, 'Q-2026-0022', 14, 'Microsoft', 'Won', 12, 7920, 8870.4, 'EUR', '2027-06-30', 'Net 45', '2026-10-20 09:00:00'),
-  (23, 'Q-2026-0023', 15, 'CrowdStrike', 'Won', 15, 14800, 17020, 'EUR', '2027-06-30', 'Net 30', '2026-10-22 09:00:00'),
-  (24, 'Q-2026-0024', 13, 'Veeam', 'Won', 18, 3720, 4389.6, 'EUR', '2026-07-15', 'Net 30', '2026-06-15 09:00:00'),
-  (25, 'Q-2026-0025', 11, 'Check Point', 'Won', 17, 11740, 13735.8, 'EUR', '2027-06-30', 'Net 45', '2026-10-23 09:00:00');
+  (21, 'Q-2026-0021', 14, 'Fortinet', 'Sent', 14, 23500, 26790, 'EUR', '2027-06-30', 'Net 45', '2026-10-19 09:00:00'),
+  (22, 'Q-2026-0022', 14, 'Microsoft', 'Sent', 12, 7920, 8870.4, 'EUR', '2027-06-30', 'Net 45', '2026-10-20 09:00:00'),
+  (23, 'Q-2026-0023', 15, 'CrowdStrike', 'Sent', 15, 14800, 17020, 'EUR', '2027-06-30', 'Net 30', '2026-10-22 09:00:00'),
+  (24, 'Q-2026-0024', 13, 'Veeam', 'Sent', 18, 3720, 4389.6, 'EUR', '2026-07-15', 'Net 30', '2026-06-15 09:00:00'),
+  (25, 'Q-2026-0025', 11, 'Check Point', 'Sent', 17, 11740, 13735.8, 'EUR', '2027-06-30', 'Net 45', '2026-10-23 09:00:00'),
+  (26, 'Q-2026-0026', 12, 'Fortinet', 'Sent', 15, 13600, 15640, 'EUR', '2027-06-30', 'Net 30', '2026-10-26 09:00:00'),
+  (27, 'Q-2026-0027', 12, 'Zscaler', 'Sent', 15, 8000, 9200, 'EUR', '2027-06-30', 'Net 30', '2026-10-27 09:00:00');
 
 -- Quote line items (demo-seed-data.json .wecpq.quote_items) — sku is required
 INSERT INTO quote_items (id, quote_id, sku, description, quantity, unit_price, line_total) VALUES
@@ -110,7 +112,11 @@ INSERT INTO quote_items (id, quote_id, sku, description, quantity, unit_price, l
   (38, 24, 'VBO-M365', 'Veeam Backup for Microsoft 365 (per user)', 250, 4, 1000),
   (39, 24, 'VONE-SKT', 'Veeam ONE Monitoring & Analytics (per socket)', 8, 340, 2720),
   (40, 25, 'CP-QS1590', 'Check Point Quantum Spark 1590 Appliance', 8, 980, 7840),
-  (41, 25, 'CP-HARM-EMAIL', 'Check Point Harmony Email & Collaboration (per seat)', 150, 26, 3900);
+  (41, 25, 'CP-HARM-EMAIL', 'Check Point Harmony Email & Collaboration (per seat)', 150, 26, 3900),
+  (42, 26, 'FG-100F', 'FortiGate 100F Firewall Appliance', 4, 1850, 7400),
+  (43, 26, 'FS-448E-FPOE', 'FortiSwitch 448E-FPOE', 2, 3100, 6200),
+  (44, 27, 'ZIA-BIZ-ANN', 'Zscaler Internet Access Business (per user, annual)', 100, 42, 4200),
+  (45, 27, 'ZPA-BIZ-ANN', 'Zscaler Private Access Business (per user, annual)', 100, 38, 3800);
 
 -- Products — the sales price book (demo-seed-data.json .products; material_code dropped, WeSAP-only)
 INSERT INTO products (id, sku, description, vendor, category, list_cost) VALUES
