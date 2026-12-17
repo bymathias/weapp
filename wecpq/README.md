@@ -177,6 +177,15 @@ page) — nothing is truncated or omitted. Add `?download=1` to get
 `Content-Disposition: attachment` (default is `inline`); the UI's
 **Download PDF** button uses it.
 
+### Demo reset (labs)
+
+`POST /api/demo/quotes/{ref}/reset` puts one **seeded** quote back exactly
+as `demo/demo-seed-data.json` defines it (header and lines), even when it is
+Won. Several lab students can then rerun a test that sets the same quote Won
+(for example D-10 on `Q-2026-0005`) without a full `npm run reset`. Bearer
+token required, like every other API call. Quotes created after seeding
+return `404`. Demo use only: the Won lock still applies to `PUT`.
+
 ## Quote form
 
 Each line item has a **Product** select (`data-testid="item-product"`)

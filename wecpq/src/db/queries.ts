@@ -1,4 +1,5 @@
 import type { Customer, Product, Quote, QuoteCurrency, QuoteItem, QuoteStatus, QuoteWithItems } from "../types";
+import seedData from "../../../demo/demo-seed-data.json";
 import {
   computeItems,
   computeSellLineTotal,
@@ -264,6 +265,49 @@ export async function updateQuote(
       .bind(existing.id, item.sku, item.description, item.quantity, item.unit_price, item.line_total)
       .run();
   }
+
+  return (await getQuoteByRef(db, ref))!;
+}
+
+// Demo reset: puts one seeded quote back exactly as demo/demo-seed-data.json
+// defines it (header and lines), even when it is Won. Lets several lab
+// students rerun a test that sets the same quote Won, without a full
+// database reset. Quotes created after seeding are not touched.
+export async function resetQuoteToSeed(db: D1Database, ref: string): Promise<QuoteWithItems> {
+  const seedQuote = seedData.wecpq.quotes.find((q) => q.ref === ref);
+  if (!seedQuote) throw new Error("not_seeded");
+  const existing = await db.prepare(`SELECT id FROM quotes WHERE ref = ?1`).bind(ref).first<{ id: number }>();
+  if (!existing) throw new Error("not_found");
+  const seedItems = seedData.wecpq.quote_items.filter((i) => i.quote_id === seedQuote.id);
+
+  await db.batch([
+    db
+      .prepare(
+        `UPDATE quotes SET customer_id = ?1, vendor = ?2, status = ?3, margin_pct = ?4, subtotal = ?5,
+           total_amount = ?6, currency = ?7, valid_until = ?8, payment_terms = ?9 WHERE id = ?10`
+      )
+      .bind(
+        seedQuote.customer_id,
+        seedQuote.vendor,
+        seedQuote.status,
+        seedQuote.margin_pct,
+        seedQuote.subtotal,
+        seedQuote.total_amount,
+        seedQuote.currency,
+        seedQuote.valid_until,
+        seedQuote.payment_terms,
+        existing.id
+      ),
+    db.prepare(`DELETE FROM quote_items WHERE quote_id = ?1`).bind(existing.id),
+    ...seedItems.map((item) =>
+      db
+        .prepare(
+          `INSERT INTO quote_items (quote_id, sku, description, quantity, unit_price, line_total)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6)`
+        )
+        .bind(existing.id, item.sku, item.description, item.quantity, item.unit_price, item.line_total)
+    ),
+  ]);
 
   return (await getQuoteByRef(db, ref))!;
 }

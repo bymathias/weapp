@@ -10,6 +10,7 @@ import {
   getQuoteByRef,
   createQuote,
   updateQuote,
+  resetQuoteToSeed,
   createCustomer,
   listProducts,
   getProductBySku,
@@ -216,6 +217,36 @@ apiRouter.openapi(
       }
       if (err instanceof Error && err.message === "won_locked") {
         return c.json({ error: "won_locked", message: "Quote is Won and cannot be modified" }, 409);
+      }
+      throw err;
+    }
+  }
+);
+
+// POST /api/demo/quotes/:ref/reset
+apiRouter.openapi(
+  createRoute({
+    method: "post",
+    path: "/demo/quotes/{ref}/reset",
+    tags: ["Demo"],
+    summary: "Reset a seeded quote to its demo state (also unlocks a Won quote)",
+    description:
+      "Demo and lab use only. Restores the quote's header and lines from the seeded demo data, so a test that sets the quote Won can be run again. Quotes created after seeding cannot be reset.",
+    security: [{ Bearer: [] }],
+    request: { params: QuoteRefParamSchema },
+    responses: {
+      200: { description: "Quote as seeded", content: { "application/json": { schema: QuoteWithItemsSchema } } },
+      404: { description: "Not found or not a seeded quote", content: { "application/json": { schema: ErrorSchema } } },
+    },
+  }),
+  async (c) => {
+    const { ref } = c.req.valid("param");
+    try {
+      const quote = await resetQuoteToSeed(c.env.DB, ref);
+      return c.json(quote, 200);
+    } catch (err) {
+      if (err instanceof Error && (err.message === "not_found" || err.message === "not_seeded")) {
+        return c.json({ error: err.message, message: "Quote not found in the seeded demo data" }, 404);
       }
       throw err;
     }

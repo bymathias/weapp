@@ -73,6 +73,9 @@ surfaces can't drift:
 - A quote with `status = "Won"` is locked: `updateQuote` in
   `src/db/queries.ts` throws `Error("won_locked")`, which the UI router
   catches and redirects, and the API router catches and turns into `409`.
+  The one way out is `POST /api/demo/quotes/{ref}/reset` (`resetQuoteToSeed`),
+  which restores a seeded quote from `demo/demo-seed-data.json` (imported
+  directly into the Worker bundle) so lab students can rerun a Won test.
 
 **Data layer** (`src/db/queries.ts`) is the only place that touches D1
 directly; it also owns quote-ref generation (`Q-<year>-<seq>`, in
